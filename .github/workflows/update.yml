@@ -1,0 +1,52 @@
+name: Update results
+on:
+  schedule:
+    - cron: '17 * * * *'   # hourly, away from the busy top of the hour
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python test_parser.py
+      - name: Look for new results
+        # If Wikipedia is unreachable, still publish what we have.
+        continue-on-error: true
+        run: python collect.py
+      - name: Save what changed
+        id: save
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name="results bot" -c user.email="bot@users.noreply.github.com" commit -qm "New results"
+          git pull -q --rebase && git push -q
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - run: python build_site.py
+      - uses: actions/configure-pages@v5
+        if: steps.save.outputs.changed == 'yes' || github.event_name != 'schedule'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.changed == 'yes' || github.event_name != 'schedule'
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
+        if: steps.save.outputs.changed == 'yes' || github.event_name != 'schedule'
