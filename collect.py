@@ -15,9 +15,10 @@ INDOOR = ['60 metres', '400 metres', '800 metres', '1500 metres', '3000 metres',
 
 def titles(y):
     out = [f'{y} {c} Marathon' for c in ('Tokyo', 'Boston', 'London', 'Sydney', 'Berlin', 'Chicago', 'New York City')]
-    out += [f'{y} {n}' for n in ('Doha Diamond League', 'Shanghai Diamond League', 'Xiamen Diamond League', 'Golden Gala', "Meeting International Mohammed VI d'Athlétisme de Rabat", 'Bislett Games', 'BAUHAUS-galan', 'Meeting de Paris', 'Prefontaine Classic', 'Herculis', 'Athletissima', 'London Athletics Meet', 'Kamila Skolimowska Memorial', 'Memorial Van Damme', 'Weltklasse Zürich', 'Millrose Games', 'New Balance Indoor Grand Prix', 'USA Indoor Track and Field Championships', 'USA Outdoor Track and Field Championships', 'NCAA Division I Indoor Track and Field Championships', 'NCAA Division I Outdoor Track and Field Championships', 'World Athletics Road Running Championships', 'United States Olympic trials (track and field)')]
+    out += [f'{y} {n}' for n in ('Doha Diamond League', 'Shanghai Diamond League', 'Xiamen Diamond League', 'Golden Gala', "Meeting International Mohammed VI d'Athlétisme de Rabat", 'Bislett Games', 'Bauhausgalan', 'BAUHAUS-galan', 'Meeting de Paris', 'Prefontaine Classic', 'Herculis', 'Athletissima', 'London Athletics Meet', 'Kamila Skolimowska Memorial', 'Memorial Van Damme', 'Weltklasse Zürich', 'Millrose Games', 'New Balance Indoor Grand Prix', 'USA Indoor Track and Field Championships', 'USA Outdoor Track and Field Championships', 'NCAA Division I Indoor Track and Field Championships', 'NCAA Division I Outdoor Track and Field Championships', 'World Athletics Road Running Championships', 'United States Olympic trials (track and field)')]
     champs = [(f'{y} World Athletics Indoor Championships', INDOOR), (f'{y} European Athletics Indoor Championships', INDOOR)]
     big = [f'{y} World Athletics Championships', f'{y} European Athletics Championships', f'{y} World Athletics Ultimate Championship', f'Athletics at the {y} Summer Olympics', f'Athletics at the {y} Commonwealth Games']
+    if y > 2026: big += [f'Athletics at the {y} Asian Games', f'{y} African Championships in Athletics']   # 2026 is already in the app
     champs += [(c, TRACK) for c in big]
     for c, evs in champs:
         out += [f"{c} – {g} {e}" for e in evs for g in ("Men's", "Women's")]
