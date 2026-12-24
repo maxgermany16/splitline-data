@@ -201,7 +201,7 @@ def main():
         with open(f + '.tmp', 'w', encoding='utf-8') as o: json.dump(d, o, ensure_ascii=False, indent=1, sort_keys=True)
         os.replace(f + '.tmp', f)
     schedule = load('schedule.json', None) or sys.exit('data/schedule.json is missing.'); state = load('links_state.json', dict(pages={}, opened={})); now = datetime.now(timezone.utc).replace(microsecond=0); today = now.date()
-    meets = [m for m in schedule['meets'] if m['category'] in ('NCAA', 'Conferences', 'D2 & D3') and date.fromisoformat(m['end']) >= today - timedelta(days=3)]
+    meets = [m for m in schedule['meets'] if m['category'] in ('NCAA', 'Conferences') and date.fromisoformat(m['end']) >= today - timedelta(days=3)]
     soon = [m for m in meets if date.fromisoformat(m['start']) <= today + timedelta(days=AHEAD)]
     hosts = pages_for(soon, meets); todo = sorted((u for u in hosts if '--all' in sys.argv or due(hosts[u], state['pages'].get(u, {}).get('at'), now)), key=lambda u: (state['pages'].get(u, {}).get('at', ''), u))[:10**6 if '--all' in sys.argv else PER_RUN]
     def visit(u):
