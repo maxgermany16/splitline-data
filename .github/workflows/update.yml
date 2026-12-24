@@ -39,7 +39,7 @@ jobs:
         run: python collect.py
       - name: Look for new meet links
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 15
         run: python collect_links.py ${{ inputs.all && '--all' || '' }}
       - name: Save what changed
         id: save

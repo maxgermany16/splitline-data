@@ -12,7 +12,7 @@ from urllib.robotparser import RobotFileParser
 from lxml import html
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, 'data')
-AGENT = 'meet-link-reader/1.0'; AHEAD = 45; PER_RUN = 60; MAX_PAGE = 4_000_000
+AGENT = 'meet-link-reader/1.0'; AHEAD = 45; PER_RUN = 120; MAX_PAGE = 4_000_000
 NOT_HOSTS = ('ncaa.com', 'naia.org', 'worldathletics.org', 'usatf.org')
 MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
 WHEN = re.compile(r'\b(jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?!\d)(?:\s*[-–]\s*(\d{1,2})(?![\d:]))?(?:,?\s+(20\d\d))?|\b(\d{1,2})/(\d{1,2})(?:/(20\d\d|\d\d))?\b', re.I)
@@ -201,7 +201,7 @@ def main():
         with open(f + '.tmp', 'w', encoding='utf-8') as o: json.dump(d, o, ensure_ascii=False, indent=1, sort_keys=True)
         os.replace(f + '.tmp', f)
     schedule = load('schedule.json', None) or sys.exit('data/schedule.json is missing.'); state = load('links_state.json', dict(pages={}, opened={})); now = datetime.now(timezone.utc).replace(microsecond=0); today = now.date()
-    meets = [m for m in schedule['meets'] if m['category'] in ('NCAA', 'Conferences') and date.fromisoformat(m['end']) >= today - timedelta(days=3)]
+    meets = [m for m in schedule['meets'] if m['category'] in ('NCAA', 'Conferences', 'D2 & D3') and date.fromisoformat(m['end']) >= today - timedelta(days=3)]
     soon = [m for m in meets if date.fromisoformat(m['start']) <= today + timedelta(days=AHEAD)]
     hosts = pages_for(soon, meets); todo = sorted((u for u in hosts if '--all' in sys.argv or due(hosts[u], state['pages'].get(u, {}).get('at'), now)), key=lambda u: (state['pages'].get(u, {}).get('at', ''), u))[:10**6 if '--all' in sys.argv else PER_RUN]
     def visit(u):
