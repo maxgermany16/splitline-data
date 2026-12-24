@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      all:
+        description: Check every meet page now
+        type: boolean
+        default: false
 permissions: {}
 concurrency:
   group: update
@@ -35,7 +40,7 @@ jobs:
       - name: Look for new meet links
         continue-on-error: true
         timeout-minutes: 8
-        run: python collect_links.py
+        run: python collect_links.py ${{ inputs.all && '--all' || '' }}
       - name: Save what changed
         id: save
         run: |
