@@ -60,6 +60,130 @@
     "url": "https://blueridgetiming.live/meets/80734"
    }
   },
+  "d23-ashland-last-chance-meet": {
+   "watch": {
+    "name": "FloTrack",
+    "own": false,
+    "url": "https://flosports.link/3TONxUl"
+   }
+  },
+  "d23-big-dawg-invite": {
+   "info": {
+    "own": true,
+    "url": "https://athletics.uwsp.edu/documents/2026/11/11/Big_Dawg_Invitational_2027.docx"
+   }
+  },
+  "d23-charlie-foster-classic": {
+   "info": {
+    "own": true,
+    "url": "https://lopers.com/documents/2026/12/14/Schedule_-_Charlie_Foster_2027.pdf"
+   }
+  },
+  "d23-coach-richard-alsup-open": {
+   "info": {
+    "own": true,
+    "url": "https://bearcatsports.com/documents/2026/12/21/2027_Alsup_meet_Info.pdf"
+   }
+  },
+  "d23-deschriver-invitational": {
+   "info": {
+    "own": true,
+    "url": "https://esuwarriors.com/documents/2026/11/18/DeSchriver_Meet_Info.pdf"
+   }
+  },
+  "d23-ed-finnigan-invite": {
+   "watch": {
+    "name": "FloTrack",
+    "own": true,
+    "url": "https://flosports.link/3TONxUl"
+   }
+  },
+  "d23-gordon-kelly-invitational": {
+   "info": {
+    "own": true,
+    "url": "https://mitathletics.com/sports/2024/9/17/tf-home-meet-information.aspx"
+   }
+  },
+  "d23-jud-logan-light-giver-open": {
+   "watch": {
+    "name": "FloTrack",
+    "own": false,
+    "url": "https://flosports.link/3TONxUl"
+   }
+  },
+  "d23-lions-indoor-invitational": {
+   "results": {
+    "own": true,
+    "url": "https://armorytrack.live/meets/75458"
+   }
+  },
+  "d23-liz-wuertz-invite": {
+   "info": {
+    "own": true,
+    "url": "https://go-knights.net/documents/2026/12/14/4-2027_Liz_Wuertz_Indoor_Meet_Information.pdf"
+   }
+  },
+  "d23-loper-tune-up": {
+   "info": {
+    "own": true,
+    "url": "https://lopers.com/documents/2026/12/14/Schedule_-_Loper_Tune_Up_2027.pdf"
+   }
+  },
+  "d23-manitou-classic": {
+   "info": {
+    "own": true,
+    "url": "https://athletics.stolaf.edu/documents/2026/12/8/2027-04-10_Manitou_Classic_Meet_Info.pdf"
+   }
+  },
+  "d23-sam-adams-classic": {
+   "info": {
+    "own": true,
+    "url": "https://whitworthpirates.com/documents/2026/11/11/March_19_2027_-21st_Sam_Adams_Classic_-_Schedule_and_Info.pdf"
+   }
+  },
+  "d23-spartan-icebreaker": {
+   "watch": {
+    "name": "FloTrack",
+    "own": true,
+    "url": "https://flosports.link/3TONxUl"
+   }
+  },
+  "d23-st-olaf-invitational": {
+   "info": {
+    "own": true,
+    "url": "https://athletics.stolaf.edu/documents/2026/12/8/2026-01-30_St._Olaf_Invite___Multi_Meet_Info.pdf"
+   }
+  },
+  "d23-the-burg-open": {
+   "info": {
+    "own": true,
+    "url": "https://lynchburgsports.com/documents/2026/12/8/2027_The_Burg_Open_Meet_Info__4___1___1_.pdf"
+   }
+  },
+  "d23-tostrud-classic": {
+   "info": {
+    "own": true,
+    "url": "https://athletics.stolaf.edu/documents/2026/12/8/2027-02-19_Tostrud_Classic_Meet_Info.pdf"
+   }
+  },
+  "d23-wartburg-indoor-select": {
+   "info": {
+    "own": true,
+    "url": "https://go-knights.net/documents/2026/12/14/3-2027_Wartburg_Select_Indoor_Meet_Information.pdf"
+   }
+  },
+  "d23-whitworth-indoor-invitational": {
+   "info": {
+    "own": true,
+    "url": "https://whitworthpirates.com/documents/2026/12/9/Whitworth_Indoor_Invite_Meet_info_-_12.9.pdf"
+   }
+  },
+  "d23-whitworth-winter-classic": {
+   "info": {
+    "own": true,
+    "url": "https://whitworthpirates.com/documents/2026/12/9/2027_Whitworth_Winter_Classic_-_updated_12.8.26.pdf"
+   }
+  },
   "dixon": {
    "results": {
     "own": true,
@@ -72,10 +196,24 @@
     "url": "https://12thman.com/documents/ef275626-9247-4ed5-98ea-3dbf1d6104ed.pdf"
    }
   },
+  "gvsu-big": {
+   "watch": {
+    "name": "FloTrack",
+    "own": false,
+    "url": "https://flosports.link/3TONxUl"
+   }
+  },
   "hale": {
    "info": {
     "own": true,
     "url": "https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:d6c7a040-b076-4fae-aa62-90b3365c78b0"
+   }
+  },
+  "harvard-inv": {
+   "watch": {
+    "name": "ESPN",
+    "own": false,
+    "url": "https://www.espn.com/watch/schedule/_/type/upcoming/categoryId/edb3a386-604c-341a-ba4a-b7b7e44d41a7"
    }
   },
   "lehane": {
@@ -198,6 +336,20 @@
     "url": "https://arkansasrazorbacks.com/documents/b4fa6bbf-312d-42e5-8bfd-4443405986fd.pdf"
    }
   },
+  "uaa-in": {
+   "watch": {
+    "name": "FloTrack",
+    "own": false,
+    "url": "https://flosports.link/3TONxUl"
+   }
+  },
+  "valentine": {
+   "watch": {
+    "name": "FloTrack",
+    "own": false,
+    "url": "https://www.flotrack.org/signup?redirect=/live/279381&utm_campaign=429066davidhemeryvale&utm_medium=partner&utm_source=multiple&utm_content=signup&contract_id=0063m00000ogik6aai&coverage_id=16157750&sp="
+   }
+  },
   "vt-challenge": {
    "info": {
     "own": true,
@@ -211,5 +363,5 @@
    }
   }
  },
- "made": "2026-12-24T08:05:16Z"
+ "made": "2026-12-24T21:55:09Z"
 }
