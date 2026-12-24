@@ -1,0 +1,517 @@
+{
+ "early": {
+  "https://vucommodores.com/documents/040d641c-e46b-4e4a-8722-52fde7c36d3d.pdf": "raleigh",
+  "https://vucommodores.com/documents/4082595a-9526-4e30-bfbc-e6bd8162f053.pdf": "florida-relays",
+  "https://vucommodores.com/documents/4216b692-94a3-4d29-a8f2-ccd1ef50a9b2.pdf": "joe-walker",
+  "https://vucommodores.com/documents/705c71b6-88f2-4383-a019-e609ac9cfa35.pdf": "sec-in",
+  "https://vucommodores.com/documents/71458e84-d98d-4caf-85ab-e388372ae064.pdf": "sec-in",
+  "https://vucommodores.com/documents/8a6a6ee2-ec13-473d-8596-007aa2abad65.pdf": "music-city",
+  "https://vucommodores.com/documents/9e8f5de1-7557-4ba5-9b43-3c95b0cc7472.pdf": "ncaa-indoor",
+  "https://vucommodores.com/documents/ea9ce861-ded8-41d3-b0b1-8893403418bb.pdf": "mccravy"
+ },
+ "opened": {
+  "https://12thman.com/documents/9d4464aa-f537-45b7-93e0-27fa7f845b8f.pdf": "2026-12-24T07:14:22+00:00",
+  "https://12thman.com/documents/ef275626-9247-4ed5-98ea-3dbf1d6104ed.pdf": "2026-12-24T07:14:22+00:00",
+  "https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:a6a148d8-efe8-4e26-aa7c-c71fc7eed13c": "2026-12-24T07:14:22+00:00",
+  "https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:d6c7a040-b076-4fae-aa62-90b3365c78b0": "2026-12-24T07:14:22+00:00",
+  "https://arkansasrazorbacks.com/documents/0d0d4856-ce98-46fd-b968-8242dd1d2138.pdf": "2026-12-24T07:14:22+00:00",
+  "https://arkansasrazorbacks.com/documents/1f14d2b5-e5ec-4d96-8e08-b683f08b6a8e.pdf": "2026-12-24T07:14:22+00:00",
+  "https://arkansasrazorbacks.com/documents/b4fa6bbf-312d-42e5-8bfd-4443405986fd.pdf": "2026-12-24T07:14:22+00:00",
+  "https://arkansasrazorbacks.com/documents/cca6421a-fd57-4930-b884-91959352b086.pdf": "2026-12-24T07:14:22+00:00",
+  "https://arkansasrazorbacks.com/sports/m-track/meet-info": "2026-12-24T07:14:22+00:00",
+  "https://athletics.bellarmine.edu/documents/2026/11/20/2027_Bellarmine_Open-Meet_Information.docx": "2026-12-24T07:14:22+00:00",
+  "https://athletics.bellarmine.edu/documents/2026/11/20/2027_PNC_Bank_Bellarmine_Classic-Meet_Information.docx": "2026-12-24T07:14:22+00:00",
+  "https://blueridgetiming.live/meets/80731": "2026-12-24T07:14:22+00:00",
+  "https://blueridgetiming.live/meets/80732": "2026-12-24T07:14:22+00:00",
+  "https://blueridgetiming.live/meets/80733": "2026-12-24T07:14:22+00:00",
+  "https://blueridgetiming.live/meets/80734": "2026-12-24T07:14:22+00:00",
+  "https://flosports.link/4AeIiOP": "2026-12-24T07:14:22+00:00",
+  "https://flosports.link/4cnCGaE": "2026-12-24T07:14:22+00:00",
+  "https://libertyflames.com/documents/2026/10/2/7th_Annual_Brant_Tolsma_Invitational_Meet_Packet.pdf": "2026-12-24T07:14:22+00:00",
+  "https://libertyflames.com/documents/2026/10/2/Liberty_Open_Meet_Packet.pdf": "2026-12-24T07:14:22+00:00",
+  "https://live.jdlfasttrack.com/meets/74373": "2026-12-24T07:14:22+00:00",
+  "https://lsusports.net/meetinfo": "2026-12-24T07:14:22+00:00",
+  "https://nauathletics.com/documents/2026/12/2/2027_Eric_Heins_Season_Opener_Meet_Info___Projected_Schedule.pdf": "2026-12-24T07:14:22+00:00",
+  "https://nauathletics.com/documents/2026/12/2/2027_Haberlack_Tune_Up_Meet_Info___Projected_Schedule.pdf": "2026-12-24T07:14:22+00:00",
+  "https://nauathletics.com/documents/2026/12/2/2027_Mike_Smith_Invitational_Meet_Info___Projected_Schedule.pdf": "2026-12-24T07:14:22+00:00",
+  "https://nauathletics.com/documents/2026/12/2/2027_Ron_Mann_Classic_Meet_Info___Projected_Schedule.pdf": "2026-12-24T07:14:22+00:00",
+  "https://results.adkinstrak.com/meets/81248": "2026-12-24T07:14:22+00:00",
+  "https://results.adkinstrak.com/meets/81281": "2026-12-24T07:14:22+00:00",
+  "https://storage.googleapis.com/virginiatech-prod/2026/12/15/8YKh9wIHChUK2SGiq9Wh0Vgs0kt9dknR4qf6bJ2e.pdf": "2026-12-24T07:14:22+00:00",
+  "https://www.kstatesports.com/documents/2026/12/2/2027_K-State_Thane_Baker_Meet_Information.pdf": "2026-12-24T08:04:24+00:00",
+  "https://www.kstatesports.com/documents/2026/12/2/2027_Steve_Miller_Meet_Information.pdf": "2026-12-24T08:04:24+00:00"
+ },
+ "pages": {
+  "https://12thman.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [
+    {
+     "kind": "info",
+     "meet": "farms",
+     "url": "https://12thman.com/documents/ef275626-9247-4ed5-98ea-3dbf1d6104ed.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "thomas",
+     "url": "https://12thman.com/documents/9d4464aa-f537-45b7-93e0-27fa7f845b8f.pdf"
+    }
+   ],
+   "unsure": []
+  },
+  "https://12thman.com/track-field-home-meet-information": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [
+    {
+     "kind": "info",
+     "meet": "farms",
+     "url": "https://12thman.com/documents/ef275626-9247-4ed5-98ea-3dbf1d6104ed.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "thomas",
+     "url": "https://12thman.com/documents/9d4464aa-f537-45b7-93e0-27fa7f845b8f.pdf"
+    }
+   ],
+   "unsure": []
+  },
+  "https://arkansasrazorbacks.com/sport/m-track/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://arkansasrazorbacks.com/sports/m-track/meet-info": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [
+    {
+     "kind": "info",
+     "meet": "ark-qual",
+     "url": "https://arkansasrazorbacks.com/documents/cca6421a-fd57-4930-b884-91959352b086.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "ark-spring",
+     "url": "https://arkansasrazorbacks.com/sports/m-track/meet-info"
+    },
+    {
+     "kind": "info",
+     "meet": "arkansas-inv",
+     "url": "https://arkansasrazorbacks.com/documents/1f14d2b5-e5ec-4d96-8e08-b683f08b6a8e.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "mcdonnell",
+     "url": "https://arkansasrazorbacks.com/sports/m-track/meet-info"
+    },
+    {
+     "kind": "info",
+     "meet": "ncaa-indoor",
+     "url": "https://arkansasrazorbacks.com/sports/m-track/meet-info"
+    },
+    {
+     "kind": "info",
+     "meet": "razorback",
+     "url": "https://arkansasrazorbacks.com/documents/0d0d4856-ce98-46fd-b968-8242dd1d2138.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "sec-in",
+     "url": "https://arkansasrazorbacks.com/sports/m-track/meet-info"
+    },
+    {
+     "kind": "info",
+     "meet": "tyson",
+     "url": "https://arkansasrazorbacks.com/documents/b4fa6bbf-312d-42e5-8bfd-4443405986fd.pdf"
+    }
+   ],
+   "unsure": []
+  },
+  "https://athletics.bellarmine.edu/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [
+    {
+     "kind": "info",
+     "meet": "bellarmine",
+     "url": "https://athletics.bellarmine.edu/documents/2026/11/20/2027_PNC_Bank_Bellarmine_Classic-Meet_Information.docx"
+    },
+    {
+     "kind": "info",
+     "meet": "bellarmine-open",
+     "url": "https://athletics.bellarmine.edu/documents/2026/11/20/2027_Bellarmine_Open-Meet_Information.docx"
+    }
+   ],
+   "unsure": []
+  },
+  "https://clemsontigers.com/sports/track-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://cubuffs.com/sports/2019/1/31/home-meet-information": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://cubuffs.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://cyclones.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://fightingirish.com/sports/track/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://floridagators.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://gamecocksonline.com/sports/track/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://gocards.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://gocrimson.com/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://goheels.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "problem": "curl: (28) Operation timed out after 901013 milliseconds with 0 bytes received",
+   "sure": [],
+   "unsure": []
+  },
+  "https://gohuskies.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://golobos.com/sports/track/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://gophersports.com/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://gopsusports.com/sports/track-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://goterriers.com/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [
+    {
+     "kind": "watch",
+     "meet": "lehane",
+     "name": "FloTrack",
+     "url": "https://flosports.link/4AeIiOP"
+    },
+    {
+     "kind": "watch",
+     "meet": "terrier",
+     "name": "FloTrack",
+     "url": "https://flosports.link/4cnCGaE"
+    }
+   ],
+   "unsure": []
+  },
+  "https://gvsulakers.com/sports/2014/10/21/Track_1021142124.aspx": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://gvsulakers.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://hawkeyesports.com/sports/track/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://hokiesports.com/sports/track-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [
+    {
+     "kind": "info",
+     "meet": "cochrane",
+     "url": "https://www.athletic.net/TrackAndField/meet/653642/info"
+    },
+    {
+     "kind": "info",
+     "meet": "hale",
+     "url": "https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:d6c7a040-b076-4fae-aa62-90b3365c78b0"
+    },
+    {
+     "kind": "info",
+     "meet": "liberty-open",
+     "url": "https://libertyflames.com/documents/2026/10/2/Liberty_Open_Meet_Packet.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "tolsma",
+     "url": "https://libertyflames.com/documents/2026/10/2/7th_Annual_Brant_Tolsma_Invitational_Meet_Packet.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "vt-challenge",
+     "url": "https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:a6a148d8-efe8-4e26-aa7c-c71fc7eed13c"
+    },
+    {
+     "kind": "info",
+     "meet": "vt-inv",
+     "url": "https://storage.googleapis.com/virginiatech-prod/2026/12/15/8YKh9wIHChUK2SGiq9Wh0Vgs0kt9dknR4qf6bJ2e.pdf"
+    },
+    {
+     "kind": "results",
+     "meet": "cochrane",
+     "url": "https://live.jdlfasttrack.com/meets/74373"
+    }
+   ],
+   "unsure": []
+  },
+  "https://huskers.com/home-meet-information": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://huskers.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://iuhoosiers.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "problem": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+   "sure": [],
+   "unsure": []
+  },
+  "https://libertyflames.com/sports/2023/6/8/track-field-2022-23-home-meet-information": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [
+    {
+     "kind": "info",
+     "meet": "liberty-open",
+     "url": "https://libertyflames.com/documents/2026/10/2/Liberty_Open_Meet_Packet.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "tolsma",
+     "url": "https://libertyflames.com/documents/2026/10/2/7th_Annual_Brant_Tolsma_Invitational_Meet_Packet.pdf"
+    },
+    {
+     "kind": "results",
+     "meet": "liberty-open",
+     "url": "https://blueridgetiming.live/meets/80731"
+    },
+    {
+     "kind": "results",
+     "meet": "tolsma",
+     "url": "https://blueridgetiming.live/meets/80732"
+    }
+   ],
+   "unsure": []
+  },
+  "https://libertyflames.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [
+    {
+     "kind": "results",
+     "meet": "cusa-in",
+     "url": "https://blueridgetiming.live/meets/80734"
+    },
+    {
+     "kind": "results",
+     "meet": "dixon",
+     "url": "https://blueridgetiming.live/meets/80733"
+    },
+    {
+     "kind": "results",
+     "meet": "liberty-open",
+     "url": "https://blueridgetiming.live/meets/80731"
+    },
+    {
+     "kind": "results",
+     "meet": "tolsma",
+     "url": "https://blueridgetiming.live/meets/80732"
+    }
+   ],
+   "unsure": []
+  },
+  "https://lsusports.net/sports/tf/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [
+    {
+     "kind": "info",
+     "meet": "bayou",
+     "url": "https://lsusports.net/meetinfo"
+    },
+    {
+     "kind": "info",
+     "meet": "lsu-bengal",
+     "url": "https://lsusports.net/meetinfo"
+    },
+    {
+     "kind": "info",
+     "meet": "lsu-gold",
+     "url": "https://lsusports.net/meetinfo"
+    },
+    {
+     "kind": "info",
+     "meet": "lsu-inv",
+     "url": "https://lsusports.net/meetinfo"
+    },
+    {
+     "kind": "info",
+     "meet": "lsu-opener",
+     "url": "https://lsusports.net/meetinfo"
+    },
+    {
+     "kind": "info",
+     "meet": "lsu-twilight",
+     "url": "https://lsusports.net/meetinfo"
+    },
+    {
+     "kind": "results",
+     "meet": "lsu-bengal",
+     "url": "https://results.adkinstrak.com/meets/81248"
+    },
+    {
+     "kind": "results",
+     "meet": "lsu-twilight",
+     "url": "https://results.adkinstrak.com/meets/81281"
+    }
+   ],
+   "unsure": []
+  },
+  "https://mgoblue.com/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://mutigers.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://nauathletics.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [
+    {
+     "kind": "info",
+     "meet": "axe-em",
+     "url": "https://nauathletics.com/documents/2026/12/2/2027_Eric_Heins_Season_Opener_Meet_Info___Projected_Schedule.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "nau-haberlack",
+     "url": "https://nauathletics.com/documents/2026/12/2/2027_Haberlack_Tune_Up_Meet_Info___Projected_Schedule.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "nau-mann",
+     "url": "https://nauathletics.com/documents/2026/12/2/2027_Ron_Mann_Classic_Meet_Info___Projected_Schedule.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "nau-smith",
+     "url": "https://nauathletics.com/documents/2026/12/2/2027_Mike_Smith_Invitational_Meet_Info___Projected_Schedule.pdf"
+    }
+   ],
+   "unsure": []
+  },
+  "https://nevadawolfpack.com/sports/womens-track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://pennathletics.com/sports/2024/11/28/home-meet-information.aspx": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://pennathletics.com/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://purduesports.com/sports/track-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://samfordsports.com/sports/2016/12/2/home-meet-information.aspx": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://samfordsports.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://soonersports.com/sports/2017/1/11/209332550": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://soonersports.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://texastech.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://vucommodores.com/sports/wtrack/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://www.jdlfasttrack.com": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "problem": "robots.txt says no",
+   "sure": [],
+   "unsure": []
+  },
+  "https://www.kstatesports.com/sports/track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [
+    {
+     "kind": "info",
+     "meet": "baker",
+     "url": "https://www.kstatesports.com/documents/2026/12/2/2027_K-State_Thane_Baker_Meet_Information.pdf"
+    },
+    {
+     "kind": "info",
+     "meet": "steve-miller",
+     "url": "https://www.kstatesports.com/documents/2026/12/2/2027_Steve_Miller_Meet_Information.pdf"
+    }
+   ],
+   "unsure": []
+  },
+  "https://ysusports.com/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-24T08:05:16+00:00",
+   "sure": [],
+   "unsure": []
+  }
+ }
+}

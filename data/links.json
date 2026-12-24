@@ -1,0 +1,215 @@
+{
+ "links": {
+  "ark-qual": {
+   "info": {
+    "own": true,
+    "url": "https://arkansasrazorbacks.com/documents/cca6421a-fd57-4930-b884-91959352b086.pdf"
+   }
+  },
+  "ark-spring": {
+   "info": {
+    "own": true,
+    "url": "https://arkansasrazorbacks.com/sports/m-track/meet-info"
+   }
+  },
+  "arkansas-inv": {
+   "info": {
+    "own": true,
+    "url": "https://arkansasrazorbacks.com/documents/1f14d2b5-e5ec-4d96-8e08-b683f08b6a8e.pdf"
+   }
+  },
+  "axe-em": {
+   "info": {
+    "own": true,
+    "url": "https://nauathletics.com/documents/2026/12/2/2027_Eric_Heins_Season_Opener_Meet_Info___Projected_Schedule.pdf"
+   }
+  },
+  "baker": {
+   "info": {
+    "own": true,
+    "url": "https://www.kstatesports.com/documents/2026/12/2/2027_K-State_Thane_Baker_Meet_Information.pdf"
+   }
+  },
+  "bayou": {
+   "info": {
+    "own": true,
+    "url": "https://lsusports.net/meetinfo"
+   }
+  },
+  "bellarmine": {
+   "info": {
+    "own": true,
+    "url": "https://athletics.bellarmine.edu/documents/2026/11/20/2027_PNC_Bank_Bellarmine_Classic-Meet_Information.docx"
+   }
+  },
+  "bellarmine-open": {
+   "info": {
+    "own": true,
+    "url": "https://athletics.bellarmine.edu/documents/2026/11/20/2027_Bellarmine_Open-Meet_Information.docx"
+   }
+  },
+  "cochrane": {
+   "results": {
+    "own": false,
+    "url": "https://live.jdlfasttrack.com/meets/74373"
+   }
+  },
+  "cusa-in": {
+   "results": {
+    "own": false,
+    "url": "https://blueridgetiming.live/meets/80734"
+   }
+  },
+  "dixon": {
+   "results": {
+    "own": true,
+    "url": "https://blueridgetiming.live/meets/80733"
+   }
+  },
+  "farms": {
+   "info": {
+    "own": true,
+    "url": "https://12thman.com/documents/ef275626-9247-4ed5-98ea-3dbf1d6104ed.pdf"
+   }
+  },
+  "hale": {
+   "info": {
+    "own": true,
+    "url": "https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:d6c7a040-b076-4fae-aa62-90b3365c78b0"
+   }
+  },
+  "lehane": {
+   "watch": {
+    "name": "FloTrack",
+    "own": true,
+    "url": "https://flosports.link/4AeIiOP"
+   }
+  },
+  "liberty-open": {
+   "info": {
+    "own": true,
+    "url": "https://libertyflames.com/documents/2026/10/2/Liberty_Open_Meet_Packet.pdf"
+   },
+   "results": {
+    "own": true,
+    "url": "https://blueridgetiming.live/meets/80731"
+   }
+  },
+  "lsu-bengal": {
+   "info": {
+    "own": true,
+    "url": "https://lsusports.net/meetinfo"
+   },
+   "results": {
+    "own": true,
+    "url": "https://results.adkinstrak.com/meets/81248"
+   }
+  },
+  "lsu-gold": {
+   "info": {
+    "own": true,
+    "url": "https://lsusports.net/meetinfo"
+   }
+  },
+  "lsu-inv": {
+   "info": {
+    "own": true,
+    "url": "https://lsusports.net/meetinfo"
+   }
+  },
+  "lsu-opener": {
+   "info": {
+    "own": true,
+    "url": "https://lsusports.net/meetinfo"
+   }
+  },
+  "lsu-twilight": {
+   "info": {
+    "own": true,
+    "url": "https://lsusports.net/meetinfo"
+   },
+   "results": {
+    "own": true,
+    "url": "https://results.adkinstrak.com/meets/81281"
+   }
+  },
+  "mcdonnell": {
+   "info": {
+    "own": true,
+    "url": "https://arkansasrazorbacks.com/sports/m-track/meet-info"
+   }
+  },
+  "nau-haberlack": {
+   "info": {
+    "own": true,
+    "url": "https://nauathletics.com/documents/2026/12/2/2027_Haberlack_Tune_Up_Meet_Info___Projected_Schedule.pdf"
+   }
+  },
+  "nau-mann": {
+   "info": {
+    "own": true,
+    "url": "https://nauathletics.com/documents/2026/12/2/2027_Ron_Mann_Classic_Meet_Info___Projected_Schedule.pdf"
+   }
+  },
+  "nau-smith": {
+   "info": {
+    "own": true,
+    "url": "https://nauathletics.com/documents/2026/12/2/2027_Mike_Smith_Invitational_Meet_Info___Projected_Schedule.pdf"
+   }
+  },
+  "razorback": {
+   "info": {
+    "own": true,
+    "url": "https://arkansasrazorbacks.com/documents/0d0d4856-ce98-46fd-b968-8242dd1d2138.pdf"
+   }
+  },
+  "steve-miller": {
+   "info": {
+    "own": true,
+    "url": "https://www.kstatesports.com/documents/2026/12/2/2027_Steve_Miller_Meet_Information.pdf"
+   }
+  },
+  "terrier": {
+   "watch": {
+    "name": "FloTrack",
+    "own": true,
+    "url": "https://flosports.link/4cnCGaE"
+   }
+  },
+  "thomas": {
+   "info": {
+    "own": true,
+    "url": "https://12thman.com/documents/9d4464aa-f537-45b7-93e0-27fa7f845b8f.pdf"
+   }
+  },
+  "tolsma": {
+   "info": {
+    "own": true,
+    "url": "https://libertyflames.com/documents/2026/10/2/7th_Annual_Brant_Tolsma_Invitational_Meet_Packet.pdf"
+   },
+   "results": {
+    "own": true,
+    "url": "https://blueridgetiming.live/meets/80732"
+   }
+  },
+  "tyson": {
+   "info": {
+    "own": true,
+    "url": "https://arkansasrazorbacks.com/documents/b4fa6bbf-312d-42e5-8bfd-4443405986fd.pdf"
+   }
+  },
+  "vt-challenge": {
+   "info": {
+    "own": true,
+    "url": "https://acrobat.adobe.com/id/urn:aaid:sc:VA6C2:a6a148d8-efe8-4e26-aa7c-c71fc7eed13c"
+   }
+  },
+  "vt-inv": {
+   "info": {
+    "own": true,
+    "url": "https://storage.googleapis.com/virginiatech-prod/2026/12/15/8YKh9wIHChUK2SGiq9Wh0Vgs0kt9dknR4qf6bJ2e.pdf"
+   }
+  }
+ },
+ "made": "2026-12-24T08:05:16Z"
+}

@@ -12,7 +12,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: write
       pages: write
@@ -27,17 +27,21 @@ jobs:
           python-version: '3.13'
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python test_parser.py
+      - run: python test_parser.py && python test_links.py
       - name: Look for new results
         # If Wikipedia is unreachable, still publish what we have.
         continue-on-error: true
         run: python collect.py
+      - name: Look for new meet links
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python collect_links.py
       - name: Save what changed
         id: save
         run: |
           git add data
           if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
-          git -c user.name="results bot" -c user.email="bot@users.noreply.github.com" commit -qm "New results"
+          git -c user.name="results bot" -c user.email="bot@users.noreply.github.com" commit -qm "New results and links"
           git pull -q --rebase && git push -q
           echo "changed=yes" >> "$GITHUB_OUTPUT"
       - run: python build_site.py
