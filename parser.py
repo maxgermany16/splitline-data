@@ -85,9 +85,9 @@ def table(t):
 
 
 def event(s):
-    s = re.sub(r'\(.*', '', re.sub(r'\[\d+\]', '', s)).lower().replace('metres', 'm').replace('meters', 'm').replace('meter', 'm').replace('-', ' '); s = re.sub(r"(wo)?men's|(wo)?men\b|final|results", '', s).strip()
+    s = re.sub(r'\(.*', '', re.sub(r'\[\d+\]', '', s)).lower(); s = re.sub(r'\b5 ?(?:kilomet(?:re|er)s?|km)\b', '5k', s).replace('metres', 'm').replace('meters', 'm').replace('meter', 'm').replace('-', ' '); s = re.sub(r"(wo)?men's|(wo)?men\b|final|results", '', s).strip()
     if re.search(r'relay|walk|jump|vault|put|throw|athlon|team|mixed|wheel|para|ambul|t\d\d', s): return
-    s = re.sub(r'(\d) m\b', r'\1m', re.sub(r'\s+', ' ', s)).replace('10000m', '10,000m').replace('5 kilometres', '5K').replace('half marathon', 'Half marathon')
+    s = re.sub(r'(\d) m\b', r'\1m', re.sub(r'\s+', ' ', s)).replace('10000m', '10,000m').replace('5k', '5K').replace('half marathon', 'Half marathon')
     if s in ('mile', 'road mile'): return 'Road mile' if 'road' in s else 'Mile'
     return s if re.fullmatch(r'(60|100|110|200|400|800|1500|3000|5000|10,000)m( hurdles| steeplechase)?|5K|Half marathon', s) else None
 
@@ -213,6 +213,8 @@ def read(title, page, names, log=lambda *a: None):
         if 'wikitable' not in (e.get('class') or ''): continue
         cap = ' '.join(text(x) for x in e.xpath('./caption')); path = ' '.join(h.values()) + ' ' + cap; div = 'Women' if re.search('women', path, re.I) else 'Men' if re.search(r'\bmen', path, re.I) else None
         rs = e.xpath('./tbody/tr'); hd = [{'place': 'rank', 'nation': 'nationality', 'country': 'nationality'}.get(text(c).lower(), text(c).lower()) for c in rs[0]] if rs else []
+        # The 2023 road running page heads the names "Nation" and the countries "Country".
+        if rs and [text(c).lower() for c in rs[0]][:3] == ['rank', 'nation', 'country']: hd[1] = 'athlete'
         if not div: continue
         if 'gold' in hd and ('USA' in meet or 'Trials' in meet) and 'para' not in path.lower():
             for r in rs[1:]:

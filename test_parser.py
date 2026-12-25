@@ -13,4 +13,5 @@ assert not read([good[0], ('2', 'Bea Two', 'France', '3:30.00'), good[2]]), 'tim
 assert not read([('1', 'Ann One', 'Kenya', '0:31.10'), *good[1:]]), 'impossible time'
 assert not read(good, info='To be announced'), 'no date'
 assert not read(good, cap="Men's shot put")
+for cap, ev in (("Men's 5 kilometres", '5K'), ("Women's 5 km", '5K'), ("Men's road mile", 'Road mile'), ("Men's 5000 metres", '5000m'), ("Men's half marathon", 'Half marathon'), ("Mixed 5 kilometres team", None)): assert p.event(cap) == ev, cap
 print('parser ok')
