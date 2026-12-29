@@ -34,7 +34,7 @@ jobs:
           python-version: '3.13'
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python test_parser.py && python test_links.py
+      - run: python test_parser.py && python test_links.py && python test_news.py
       - name: Look for new results
         # If Wikipedia is unreachable, still publish what we have.
         continue-on-error: true

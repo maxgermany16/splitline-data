@@ -1,13 +1,15 @@
-"""Once a day, looks at organizers' news pages for new runners and at timers' lists for meets we don't have.
+"""Once a day, looks at organizers' news pages for new runners, and writes data/news.md: a list of everything that went
+into the app since the last one, and of what a person has to decide. No file when nothing is new.
 
-Nothing found here goes to phones. It writes data/news.md, a short list for a person to decide on, or no file when nothing is new.
+A runner is added without a person only when the organizer's own headline names them and exactly one event (see auto.py).
 Only headlines, links and the names of runners already in the app are kept. robots.txt is followed."""
-import json, os, re, sys, time
+import json, os, re, sys, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import unquote, urldefrag, urljoin, urlsplit
 from lxml import html
-from collect_links import DATA, PLAIN, TIMERS, WHEN, YOUNG, allowed, dates, fetch, on, site_of, splits, this_year, words
+from auto import runners_of
+from collect_links import DATA, PLAIN, WHEN, allowed, dates, fetch, on, site_of, words
 
 # Page to read, and the meets it is about. None means a page about many meets.
 NEWS = {
@@ -22,8 +24,7 @@ NEWS = {
     'https://www.tcsamsterdammarathon.nl/en/news': ['amsterdam'], 'https://haspa-marathon-hamburg.de/en/news/': ['hamburg'], 'https://www.vienna-marathon.com/?go=news': ['vienna'],
     'https://www.runottawa.ca/torw/media/news/': ['ottawa'], 'https://www.milanomarathon.it/en/category/news-en/': ['milan'], 'https://youraustinmarathon.com/news/': ['austin'], 'https://runsra.org/media/': ['cim'],
 }
-FIELD = re.compile(r'\b(elites?|pro fields?|professional|start ?lists?|line-?ups?|headlin\w+|star-studded|entry list|mile|sprint|hurdles|\d+ ?m)\b', re.I)
-COLLEGE = re.compile(r'\b(university|college|univ|state|tech|ucla|usc)\b', re.I)
+FIELD = re.compile(r'\b(elites?|pro fields?|professional|start ?lists?|line-?ups?|headlin\w+|star-studded|entry list|mile|sprint|hurdles|withdr\w+|scratch\w*|\d+ ?m)\b', re.I)
 OLD_NEWS = re.compile(r'\b(vote|voted|flashback|recap|merch\w*|photo of|moment of|of the year|podcast|newsletter|wish(es)?)\b', re.I)
 PER_PAGE = 8; OLD = 45
 
@@ -86,41 +87,46 @@ def clean(body):
     return doc
 
 
-def new_meets(doc, base, timer, meets, today):
-    """College and open meets on a timer's list that match nothing of ours on that day: {url: row}."""
-    out = {}
-    for a in doc.iter('a'):
-        url = urldefrag(urljoin(base, (a.get('href') or '').strip()))[0].replace('http:', 'https:')
-        if not re.search(timer, url): continue
-        e = a
-        for _ in range(7):
-            row = re.sub(r'\s+', ' ', ' '.join(e.itertext())).strip()
-            if len(row) > 300 or WHEN.search(row) or e.getparent() is None: break
-            e = e.getparent()
-        if len(row) > 300 or not WHEN.search(row) or splits(row) or YOUNG.search(row) or not COLLEGE.search(row): continue
-        for y in (today.year, today.year + 1):
-            days = sorted(dates(row, y))
-            if not days or days[0] < today.isoformat() or days[0] > (today + timedelta(days=200)).isoformat(): continue
-            if this_year(dict(start=days[0], end=days[-1]), row, url, None) is False: break
-            got = set(words(row)) - PLAIN
-            ours = [m for m in meets if m['start'] <= days[-1] and m['end'] >= days[0] and got & (set(words(m['name'] + ' ' + (m.get('city') or '') + ' ' + (m.get('venue') or ''))) - PLAIN - {'state', 'track'})]
-            if not ours: out[url] = row
-            break
-    return out
+def app_id(name):
+    """The app's id for a runner. Has to match athleteId in mobile/src/lib/id.ts."""
+    s = ''.join(c for c in unicodedata.normalize('NFD', name) if not unicodedata.combining(c)).lower()
+    return 'a-' + re.sub(r'[\W_]+', '-', re.sub(r"[’']", '', s)).strip('-')
 
 
-def write_up(found, meets, broken):
-    by = {m['id']: m for m in meets}; out = []
-    runners = [f for f in found if f['kind'] == 'news']; new = [f for f in found if f['kind'] == 'meet']
-    esc = lambda s: re.sub(r'([\\`*_\[\]<>#|@])', r'\\\1', s)
-    if runners:
-        out.append('## Possible new runners\n')
-        for f in runners:
-            where = ', '.join(by[i]['name'] for i in f['meets'] or [] if i in by) or 'Meet not certain'
-            out.append(f"- **{where}:** [{esc(f['title'])}]({f['url']})" + (f" ({f['day']})" if f.get('day') else '') + (f"\n  - Named in the story, but not on our start list: {', '.join(f['names'])}" if f['names'] else ''))
-    if new: out += ["\n## Meets we don't have\n"] + [f"- [{esc(f['title'])}]({f['url']})" for f in new]
-    if broken: out += ['\n## Pages that have stopped working\n'] + [f'- {u} ({w})' for u, w in broken]
-    return '\n'.join(['Nothing here is in the app yet. Tell Claude which ones to add.\n', *out]) + '\n' if out else ''
+def write_up(found, meets, broken, new=None):
+    """The emailed list: what went into the app by itself, then what a person has to decide. `new` holds the first part."""
+    new = new or {}; by = {m['id']: m for m in meets}; esc = lambda s: re.sub(r'([\\`*_\[\]<>#|@])', r'\\\1', s); name = lambda i: esc(by[i]['name']) if i in by else i
+    day = lambda s: date.fromisoformat(s).strftime('%b %-d, %Y'); out = []
+    def part(title, rows, most=150):
+        if rows: out.extend([f'\n### {title} ({len(rows)})\n', *rows[:most], *([f'- and {len(rows) - most} more'] if len(rows) > most else [])])
+    if any(new.values()): out.append('## Added to the app')
+    part('Meets', [f"- **{esc(m['name'])}**, {day(m['start'])}, {esc(m['city'])}: [results page]({m['results']})" for m in new.get('meets', [])])
+    part('Runners', [f"- **{esc(f['name'])}** in the {f['division'].lower()}'s {f['event']}, {name(f['meet'])}: [source]({f['source']})" for f in new.get('runners', [])])
+    part('Links', [f"- **{name(i)}** {dict(results='live results', watch='where to watch', info='meet info')[k]}: {url}" for i, k, url in new.get('links', [])])
+    part('Results', [f'- {esc(x)}' for x in new.get('results', [])])
+    ask = [f for f in found if f['kind'] == 'news']
+    if ask or new_unsure(new): out.append('\n## Not added: needs a look')
+    rows = []
+    for f in ask:
+        where = ', '.join(esc(by[i]['name']) for i in f['meets'] or [] if i in by) or 'Meet not certain'
+        rows.append(f"- **{where}:** [{esc(f['title'])}]({f['url']})" + (f" ({f['day']})" if f.get('day') else '') + (f"\n  - Named in the story, but not on our start list: {', '.join(f['names'])}" if f['names'] else ''))
+    part('News about runners', rows)
+    part('Meets', [f"- [{esc(x['name'])}]({x['url']}): {esc(x['why'])}" for x in new_unsure(new)])
+    part('Pages that have stopped working', [f'- {u} ({w})' for u, w in broken])
+    return '\n'.join(['To change anything here, tell Claude.\n', *out]) + '\n' if out else ''
+
+
+def new_unsure(new): return new.get('unsure', [])
+
+
+def since(state, added, links, results):
+    """What the other job has put in the app since the last list, and what it wasn't sure of. Remembers it all in `state`."""
+    told = state.setdefault('told', {}); first = 'links' not in told; had = lambda k: set(told.get(k, []))
+    now = dict(meets=[m['id'] for m in added.get('meets', [])], unsure=[x['url'] for x in added.get('unsure', [])], links=[f"{i}|{k}|{v['url']}" for i, x in links.items() for k, v in x.items()], results=[r['id'] for r in results])
+    new = dict(meets=[m for m in added.get('meets', []) if m['id'] not in had('meets')], unsure=[x for x in added.get('unsure', []) if x['url'] not in had('unsure')],
+        links=[] if first else [x.split('|', 2) for x in now['links'] if x not in had('links')], results=[] if first else sorted({f"{r['meet']}, {r['division']}'s {r['event']}" for r in results if r['id'] not in had('results')}))
+    for k, v in now.items(): told[k] = sorted(set(v) | (had(k) if k in ('unsure', 'meets') else set()))
+    return new
 
 
 def main():
@@ -129,12 +135,11 @@ def main():
     meets = schedule['meets']; ends = {m['id']: m['end'] for m in meets}; lists = {}
     for r in schedule.get('races', []): lists.setdefault(r['race']['meetId'], set()).update(x['name'] for x in r['list'])
     people = {n: ' '.join(words(n)) for n in set(load('known.json', {}).get('pages', {}).values()) | set().union(*lists.values(), set()) if len(words(n)) > 1}
-    pages = {**{u: 'news' for u, ids in NEWS.items() if ids is None or any(ends.get(i, '') >= today.isoformat() for i in ids)}, **{u: 'meet' for u in TIMERS}}
+    pages = {**{u: 'news' for u, ids in NEWS.items() if ids is None or any(ends.get(i, '') >= today.isoformat() for i in ids)}}
     def visit(u):
         try:
             if not allowed(u): return 'robots.txt says no', None
             body, final = fetch(u, 6_000_000); doc = clean(body)
-            if pages[u] == 'meet': return None, (new_meets(doc, final, TIMERS[u], meets, today), [])
             return None, (articles(doc, final), named(doc.text_content(), people))
         except Exception as e: return str(e)[:100], None
     def article(url):
@@ -152,7 +157,8 @@ def main():
         return out
     by_host = {}
     for u in pages: by_host.setdefault(site_of(u), []).append(u)
-    found, broken, told = [], [], set()
+    found, broken, told = [], [], set(); runners = load('runners.json', dict(runners=[])); sure, facts = [], load('known.json', {}).get('people', {}); by = {m['id']: m for m in meets}
+    listed = {(r['race']['meetId'], r['race']['event'], r['race']['division'], x['id']) for r in schedule.get('races', []) for x in r['list']} | {(f['meet'], f['event'], f['division'], f['id']) for f in runners['runners']}
     with ThreadPoolExecutor(6) as pool: results = [x for r in pool.map(site, by_host.values()) for x in r]
     for u, why, got, extra in results:
         p = state['pages'].get(u); first = p is None
@@ -166,10 +172,13 @@ def main():
         if not first:
             for url, t in links.items():
                 if url in p['seen'] or url in told: continue
-                if pages[u] == 'meet': found.append(dict(kind='meet', url=url, title=t)); told.add(url); continue
                 about_ids = ids or about(t, meets, today.isoformat()); have = set().union(*(lists.get(i, set()) for i in about_ids), set())
                 inside, day = extra.get(url, ([], None))
                 if stale(t, url, about_ids, meets) or day and day < (today - timedelta(days=OLD)).isoformat(): continue
+                # Only an organizer's page about one coming meet can add a runner by itself.
+                put = [dict(meet=ids[0], event=e, division=d, id=app_id(n), name=n, team=c, source=url, at=now.isoformat()) for n, c, d, e in runners_of(t, by[ids[0]], facts)] if ids and len(ids) == 1 and by[ids[0]]['start'] > today.isoformat() else []
+                put = [f for f in put if (f['meet'], f['event'], f['division'], f['id']) not in listed]
+                sure += put; listed |= {(f['meet'], f['event'], f['division'], f['id']) for f in put}; have |= {f['name'] for f in put}
                 # A page about many meets shows the same star names beside every story, so those don't count.
                 inside = [n for n in inside if ids or n not in names]; who = [n for n in {*inside, *named(t, people)} if n not in have]
                 if about_ids and (who or FIELD.search(t)) or not ids and FIELD.search(t) and who: found.append(dict(kind='news', url=url, title=t, day=day, meets=about_ids, names=sorted(who)[:25])); told.add(url)
@@ -179,11 +188,13 @@ def main():
         p['seen'] = {**{k: v for k, v in p['seen'].items() if k in links or v > (today - timedelta(days=120)).isoformat()}, **{k: today.isoformat() for k in links}}; p['names'] = names; state['pages'][u] = p
     for u in list(state['pages']):
         if u not in pages: del state['pages'][u]
-    text = write_up(found, meets, broken); f = os.path.join(DATA, 'news.md')
+    if sure: runners['runners'] += sure; runners['made'] = now.strftime('%Y-%m-%dT%H:%M:%SZ'); json.dump(runners, open(os.path.join(DATA, 'runners.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+    added = load('added.json', {}); new = dict(since(state, added, load('links.json', {}).get('links', {}), load('results.json', {}).get('races', [])), runners=sure)
+    text = write_up(found, meets + added.get('meets', []), broken, new); f = os.path.join(DATA, 'news.md')
     if text: open(f, 'w', encoding='utf-8').write(text[:60000])
     elif os.path.exists(f): os.remove(f)
     json.dump(state, open(os.path.join(DATA, 'news_state.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
-    print(f'{len(results)} pages, {len(found)} new things, {len(broken)} newly broken'); print(text)
+    print(f'{len(results)} pages, {len(found)} to look at, {sum(len(v) for v in new.values())} new, {len(broken)} newly broken'); print(text)
 
 
 if __name__ == '__main__': main()

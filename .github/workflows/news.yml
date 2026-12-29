@@ -1,4 +1,4 @@
-name: Daily check for new runners and meets
+name: Daily list of what is new
 on:
   schedule:
     - cron: '41 12 * * *'   # early morning in the US
@@ -23,14 +23,14 @@ jobs:
           python-version: '3.13'
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python test_news.py
+      - run: python test_news.py && python test_links.py
       - run: python collect_news.py
       - name: Send the list
         # Before saving, so a list that failed to send is found again tomorrow.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -f data/news.md ]; then gh issue create --title "New runners or meets to check, $(date -u +'%B %-d')" --body-file data/news.md --assignee "$GITHUB_REPOSITORY_OWNER"; fi
+          if [ -f data/news.md ]; then gh issue create --title "What went into Gun Lap, $(date -u +'%B %-d')" --body-file data/news.md --assignee "$GITHUB_REPOSITORY_OWNER"; fi
       - name: Save what was seen
         run: |
           rm -f data/news.md; git add data

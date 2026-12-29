@@ -3,7 +3,7 @@
 Only the links are kept. A link counts when the page's own row for it has the meet's date and its name.
 Anything less certain goes in `check` for a person to look at, never to phones: a wrong link is worse than none.
 Pages are opened one at a time, once a day, or every three hours around a meet, and robots.txt is followed.
-Timing companies' own meet lists are read once a day too, for links only, never the results on them."""
+Timing companies' own meet lists are read every three to six hours, for links and new meets only, never the results on them."""
 import json, os, re, subprocess, sys, tempfile, time, unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -103,6 +103,16 @@ def this_year(meet, row, url, heading):
     return first.year == heading or None if heading else None
 
 
+def headings_of(doc):
+    """The year in the nearest heading above each part of a page, such as "February 2027"."""
+    out, year = {}, None
+    for e in doc.iter():
+        t = (e.text or '').strip() if isinstance(e.tag, str) else ''
+        if e.tag != 'a' and (m := re.fullmatch(r'(?:[A-Za-z]+\.?\s+)?(20\d\d)', t)): year = int(m[1])
+        out[e] = year
+    return out
+
+
 def splits(row):
     """Where one date ends and a separate one follows. "Feb 5 - Feb 6" is a single date."""
     stamps = list(WHEN.finditer(row))
@@ -144,13 +154,7 @@ def read(body, base, meets, timer=None):
     doc = html.fromstring(body, parser=html.HTMLParser(encoding='utf-8')); sure, unsure, rows = [], [], set(); cache = {}
     for e in doc.xpath('//script|//style|//noscript|//comment()'):
         if e.getparent() is not None: e.drop_tree()
-    headings = {}
-    if timer:   # "February 2027" above a run of rows
-        year = None
-        for e in doc.iter():
-            t = (e.text or '').strip() if isinstance(e.tag, str) else ''
-            if m := re.fullmatch(r'(?:[A-Za-z]+\.?\s+)?(20\d\d)', t): year = int(m[1]) if e.tag != 'a' else year
-            headings[e] = year
+    headings = headings_of(doc) if timer else {}
     def text(e):
         if e not in cache: cache[e] = re.sub(r'\s+', ' ', ' '.join([*e.itertext(), *(x for x in (e.get('aria-label'), e.get('title')) if x)])).strip()
         return cache[e]
@@ -174,7 +178,7 @@ def read(body, base, meets, timer=None):
         label = text(a) + ' ' + ' '.join(i.get('alt') or '' for i in a.iter('img')); k = kind(label, url)
         if timer:
             if not re.search(timer, url): continue
-            url, k = re.sub('^http:', 'https:', url), ('results', None)
+            url, k = base if on(urlsplit(url).hostname, ['blacksquirrelresults.com']) else re.sub('^http:', 'https:', url), ('results', None)   # that address has no https
         if not k and RESULTS.search(label) is None and not WATCH.search(label): continue
         e, hit = a, None
         for _ in range(9):
@@ -261,6 +265,13 @@ def due(meets, last, now):
     return now - datetime.fromisoformat(last) >= timedelta(hours=2.8 if near else 23)
 
 
+def often(last, soon, links, now):
+    """Timers every six hours, or every three when a meet within two days still has no results link."""
+    if not last: return True
+    edge = (now.date() + timedelta(days=2)).isoformat(); waiting = any(m['start'] <= edge and (not m['results'] or m.get('timer')) and 'results' not in links.get(m['id'], {}) for m in soon)
+    return now - datetime.fromisoformat(last) >= timedelta(hours=2.8 if waiting else 5.8)
+
+
 def combine(state, meets, approved=()):
     """One link of each kind per meet. The host's own page wins, then the timer's; otherwise the link most schools give."""
     by, out, check = {m['id']: m for m in meets}, {}, []
@@ -286,6 +297,30 @@ def combine(state, meets, approved=()):
     return out, check
 
 
+def add_meets(auto, listed, added, ours, today, now):
+    """Puts confirmed new meets from timers' lists in `added`, and the rest in its `unsure` for a person."""
+    for page, rows in listed.items():
+        known = {m['id']: m for m in added['meets']}; found, ask, fresh = [], [], []
+        for m, why in rows:
+            if why:
+                url = m.get('url') or m['results']
+                if not any(auto.same_meet(dict(m, end=m.get('end', m['start'])), x) for x in ours): ask.append(dict(url=url, name=m['name'], start=m['start'], why=why, page=page))
+                continue
+            twins = [(auto.same_meet(m, x), x['name']) for x in [*ours, *(x for x in added['meets'] if x['page'] != page)]]
+            if any(t for t, _ in twins): continue
+            maybe = [n for t, n in twins if t is None]
+            if maybe: ask.append(dict(url=m['results'], name=m['name'], start=m['start'], why='it may be the same as ' + maybe[0], page=page)); continue
+            if m['id'] in known: found.append(dict(m, page=page, at=known[m['id']]['at']))
+            else: fresh.append(m)
+        # A flood of new meets on a page that was quiet before means its layout changed.
+        if len(fresh) > 60: ask += [dict(url=m['results'], name=m['name'], start=m['start'], why='too many at once', page=page) for m in fresh]; fresh = []
+        for m in fresh:
+            time.sleep(1)
+            if opens(m['results']): found.append(dict(m, page=page, at=now.isoformat()))
+        added['meets'] = [m for m in added['meets'] if m['page'] != page] + auto.renew(added['meets'], page, found, today); added['unsure'] = [x for x in added['unsure'] if x['page'] != page] + ask
+    added['meets'].sort(key=lambda m: (m['start'], m['id'])); added['unsure'].sort(key=lambda m: (m['start'], m['url']))
+
+
 def main():
     load = lambda n, d: json.load(open(os.path.join(DATA, n), encoding='utf-8')) if os.path.exists(os.path.join(DATA, n)) else d
     def save(n, d):
@@ -297,11 +332,15 @@ def main():
     every = [m for m in schedule['meets'] if date.fromisoformat(m['end']) >= today - timedelta(days=3)]   # timers also do pro and road races
     soon = [m for m in meets if date.fromisoformat(m['start']) <= today + timedelta(days=AHEAD)]
     hosts = pages_for(soon, meets); todo = sorted((u for u in hosts if '--all' in sys.argv or due(hosts[u], state['pages'].get(u, {}).get('at'), now)), key=lambda u: (state['pages'].get(u, {}).get('at', ''), u))[:10**6 if '--all' in sys.argv else PER_RUN]
-    lists = [u for u in TIMERS if '--all' in sys.argv or due([], state['pages'].get(u, {}).get('at'), now)]; todo += [u for u in lists if u not in todo]
+    lists = [u for u in TIMERS if '--all' in sys.argv or often(state['pages'].get(u, {}).get('at'), soon, load('links.json', {}).get('links', {}), now)]; todo += [u for u in lists if u not in todo]
+    import auto   # here, because it uses this file
+    places, listed, added = load('places.json', {}), {}, load('added.json', dict(meets=[], unsure=[]))
     def visit(u):
         try:
             if not allowed(u): return u, None, 'robots.txt says no'
-            body, final = fetch(u); return u, (read(body, final, every, TIMERS[u]) if u in TIMERS else read(body, final, meets), len(body)), None
+            if u not in TIMERS: body, final = fetch(u); return u, (read(body, final, meets), len(body)), None
+            body, final = fetch(u, 6_000_000); listed[u] = auto.pick([x for row in auto.timer_rows(body, final, TIMERS[u]) if (x := auto.meet_of(*row, places, today, final))])
+            return u, (read(body, final, every, TIMERS[u]), len(body)), None
         except Exception as e: return u, None, str(e)[:120]
     # Different schools at the same time, but never two requests to one school at once.
     by_host = {}
@@ -345,6 +384,8 @@ def main():
         if mid not in known and mid in ends: links[mid] = v
     used = {x['url'] for v in links.values() for x in v.values()}; state['opened'] = {u: t for u, t in opened.items() if u in used}
     if links != old.get('links'): save('links.json', dict(made=now.strftime('%Y-%m-%dT%H:%M:%SZ'), links=links))
+    had = json.dumps([added['meets'], added['unsure']]); add_meets(auto, listed, added, schedule['meets'], today, now)
+    if json.dumps([added['meets'], added['unsure']]) != had: added['made'] = now.strftime('%Y-%m-%dT%H:%M:%SZ'); save('added.json', added)
     save('links_check.json', check); save('links_state.json', state)
     report = [f'{len(todo)} of {len(hosts) + len(TIMERS)} pages opened, {sum(len(v) for v in links.values())} links for {len(links)} meets, {len(check)} to check by hand, {len(trouble)} pages not read']
     report += [f'- could not read {u}: {w}' for u, w in trouble] + [f"- check {f['meet']} {f['kind']}: {f['url']} ({f['row'][:120]})" for f in check[:40]]
