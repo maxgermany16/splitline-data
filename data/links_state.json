@@ -54,10 +54,26 @@
   "https://results.adkinstrak.com/meets/81248": "2026-12-24T07:14:22+00:00",
   "https://results.adkinstrak.com/meets/81281": "2026-12-24T07:14:22+00:00",
   "https://storage.googleapis.com/virginiatech-prod/2026/12/15/8YKh9wIHChUK2SGiq9Wh0Vgs0kt9dknR4qf6bJ2e.pdf": "2026-12-24T07:14:22+00:00",
+  "https://wayzataresults.com/results/2771/": "2026-12-29T20:01:00+00:00",
+  "https://wayzataresults.com/results/2772/": "2026-12-29T20:01:00+00:00",
+  "https://wayzataresults.com/results/2774/": "2026-12-29T20:01:00+00:00",
+  "https://wayzataresults.com/results/2775/": "2026-12-29T20:01:00+00:00",
+  "https://wayzataresults.com/results/2776/": "2026-12-29T20:01:00+00:00",
   "https://whitworthpirates.com/documents/2026/11/11/March_19_2027_-21st_Sam_Adams_Classic_-_Schedule_and_Info.pdf": "2026-12-24T21:55:09+00:00",
   "https://whitworthpirates.com/documents/2026/12/9/2027_Whitworth_Winter_Classic_-_updated_12.8.26.pdf": "2026-12-24T21:55:09+00:00",
   "https://whitworthpirates.com/documents/2026/12/9/Whitworth_Indoor_Invite_Meet_info_-_12.9.pdf": "2026-12-24T21:55:09+00:00",
   "https://www.espn.com/watch/schedule/_/type/upcoming/categoryId/edb3a386-604c-341a-ba4a-b7b7e44d41a7": "2026-12-24T21:55:09+00:00",
+  "https://www.finishedresults.com/meets/16145": "2026-12-29T20:01:00+00:00",
+  "https://www.finishedresults.com/meets/16170": "2026-12-29T20:01:00+00:00",
+  "https://www.finishedresults.com/meets/16171": "2026-12-29T20:01:00+00:00",
+  "https://www.finishedresults.com/meets/16184": "2026-12-29T20:01:00+00:00",
+  "https://www.finishedresults.com/meets/16272": "2026-12-29T20:01:00+00:00",
+  "https://www.finishedresults.com/meets/16274": "2026-12-29T20:01:00+00:00",
+  "https://www.finishedresults.com/meets/16347": "2026-12-29T20:01:00+00:00",
+  "https://www.finishedresults.com/meets/16388": "2026-12-29T20:01:00+00:00",
+  "https://www.finishedresults.com/meets/16389": "2026-12-29T20:01:00+00:00",
+  "https://www.finishedresults.com/meets/16494": "2026-12-29T20:01:00+00:00",
+  "https://www.finishedresults.com/meets/16495": "2026-12-29T20:01:00+00:00",
   "https://www.flotrack.org/signup?redirect=/live/279381&utm_campaign=429066davidhemeryvale&utm_medium=partner&utm_source=multiple&utm_content=signup&contract_id=0063m00000ogik6aai&coverage_id=16157750&sp=": "2026-12-24T21:55:09+00:00",
   "https://www.kstatesports.com/documents/2026/12/2/2027_K-State_Thane_Baker_Meet_Information.pdf": "2026-12-24T08:04:24+00:00",
   "https://www.kstatesports.com/documents/2026/12/2/2027_Steve_Miller_Meet_Information.pdf": "2026-12-24T08:04:24+00:00"
@@ -571,6 +587,12 @@
    "sure": [],
    "unsure": []
   },
+  "https://lancertiming.com/": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
+   "unsure": []
+  },
   "https://libertyflames.com/sports/2023/6/8/track-field-2022-23-home-meet-information": {
    "at": "2026-12-29T02:25:21+00:00",
    "sure": [
@@ -901,6 +923,58 @@
    "sure": [],
    "unsure": []
   },
+  "https://wayzataresults.com/results/cross-country/": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
+   "unsure": []
+  },
+  "https://wayzataresults.com/results/indoor-track/": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [
+    {
+     "kind": "results",
+     "meet": "d23-wartburg-indoor-select",
+     "url": "https://wayzataresults.com/results/2771/"
+    },
+    {
+     "kind": "results",
+     "meet": "gopher",
+     "url": "https://wayzataresults.com/results/2775/"
+    },
+    {
+     "kind": "results",
+     "meet": "jack-johnson",
+     "url": "https://wayzataresults.com/results/2774/"
+    },
+    {
+     "kind": "results",
+     "meet": "snowshoe",
+     "url": "https://wayzataresults.com/results/2776/"
+    }
+   ],
+   "timer": true,
+   "unsure": [
+    {
+     "kind": "results",
+     "meet": "us-indoor",
+     "row": "Feb 21 USATF Minnesota Indoor Meet #6 Bethel University",
+     "url": "https://wayzataresults.com/results/2767/"
+    },
+    {
+     "kind": "results",
+     "meet": "d23-liz-wuertz-invite",
+     "row": "Feb 19 to 20 Liz Wuertz Indoor Meet Wartburg College",
+     "url": "https://wayzataresults.com/results/2772/"
+    }
+   ]
+  },
+  "https://wayzataresults.com/results/outdoor-track/": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
+   "unsure": []
+  },
   "https://whitworthpirates.com/sports/mens-track-and-field/schedule": {
    "at": "2026-12-29T02:25:21+00:00",
    "sure": [
@@ -932,9 +1006,127 @@
    "sure": [],
    "unsure": []
   },
+  "https://www.802timing.com/": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
+   "unsure": []
+  },
+  "https://www.accuracetiming.com/": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
+   "unsure": []
+  },
+  "https://www.blacksquirreltiming.com/indoor-results": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
+   "unsure": []
+  },
+  "https://www.blacksquirreltiming.com/outdoor-results": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
+   "unsure": []
+  },
+  "https://www.cfpitiming.com/": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
+   "unsure": []
+  },
   "https://www.cnusports.com/sports/track-and-field/schedule": {
    "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
+   "unsure": []
+  },
+  "https://www.finishedresults.com/results": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
+   "unsure": []
+  },
+  "https://www.finishedresults.com/schedule": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [
+    {
+     "kind": "results",
+     "meet": "beach",
+     "url": "https://www.finishedresults.com/meets/16274"
+    },
+    {
+     "kind": "results",
+     "meet": "beach-opener",
+     "url": "https://www.finishedresults.com/meets/16145"
+    },
+    {
+     "kind": "results",
+     "meet": "bryan-clay",
+     "url": "https://www.finishedresults.com/meets/16272"
+    },
+    {
+     "kind": "results",
+     "meet": "ccaa-out",
+     "url": "https://www.finishedresults.com/meets/16494"
+    },
+    {
+     "kind": "results",
+     "meet": "d23-oxy-distance-carnival-and-spring-break-c",
+     "url": "https://www.finishedresults.com/meets/16170"
+    },
+    {
+     "kind": "results",
+     "meet": "d23-oxy-invite",
+     "url": "https://www.finishedresults.com/meets/16495"
+    },
+    {
+     "kind": "results",
+     "meet": "d23-redlands-invitational",
+     "url": "https://www.finishedresults.com/meets/16171"
+    },
+    {
+     "kind": "results",
+     "meet": "d23-rossi-relays",
+     "url": "https://www.finishedresults.com/meets/16347"
+    },
+    {
+     "kind": "results",
+     "meet": "sciac-out",
+     "url": "https://www.finishedresults.com/meets/16389"
+    },
+    {
+     "kind": "results",
+     "meet": "ucla-usc",
+     "url": "https://www.finishedresults.com/meets/16388"
+    }
+   ],
+   "timer": true,
+   "unsure": [
+    {
+     "kind": "results",
+     "meet": "trojan",
+     "row": "Fri–Sat 26–27 03/26/2027 - 03/27/2027 Trojan Invite Katherine B. Loker Track Stadium, USC View Meet >",
+     "url": "https://www.finishedresults.com/meets/16184"
+    },
+    {
+     "kind": "results",
+     "meet": "beach",
+     "row": "Fri 16 04/16/2027 Laguna Beach Distance Carnival Laguna Beach View Meet >",
+     "url": "https://www.finishedresults.com/meets/16383"
+    },
+    {
+     "kind": "results",
+     "meet": "sac-out",
+     "row": "Sat 1 05/01/2027 South Coast Conference Championships Mt. SAC - Hilmer Lodge Stadium View Meet >",
+     "url": "https://www.finishedresults.com/meets/16668"
+    }
+   ]
+  },
+  "https://www.flashresults.com/results.htm": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
    "unsure": []
   },
   "https://www.iwusports.com/sports/mens-track-and-field/schedule": {
@@ -962,6 +1154,18 @@
      "url": "https://www.kstatesports.com/documents/2026/12/2/2027_Steve_Miller_Meet_Information.pdf"
     }
    ],
+   "unsure": []
+  },
+  "https://www.mercurytiming.com/schedule-results": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
+   "unsure": []
+  },
+  "https://www.timinginc.com/results/": {
+   "at": "2026-12-29T20:01:00+00:00",
+   "sure": [],
+   "timer": true,
    "unsure": []
   },
   "https://ysusports.com/sports/mens-track-and-field/schedule": {

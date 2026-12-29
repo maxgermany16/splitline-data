@@ -1,1 +1,23 @@
-[]
+[
+ {
+  "kind": "results",
+  "meet": "us-indoor",
+  "page": "https://wayzataresults.com/results/indoor-track/",
+  "row": "Feb 21 USATF Minnesota Indoor Meet #6 Bethel University",
+  "url": "https://wayzataresults.com/results/2767/"
+ },
+ {
+  "kind": "results",
+  "meet": "beach",
+  "page": "https://www.finishedresults.com/schedule",
+  "row": "Fri 16 04/16/2027 Laguna Beach Distance Carnival Laguna Beach View Meet >",
+  "url": "https://www.finishedresults.com/meets/16383"
+ },
+ {
+  "kind": "results",
+  "meet": "sac-out",
+  "page": "https://www.finishedresults.com/schedule",
+  "row": "Sat 1 05/01/2027 South Coast Conference Championships Mt. SAC - Hilmer Lodge Stadium View Meet >",
+  "url": "https://www.finishedresults.com/meets/16668"
+ }
+]

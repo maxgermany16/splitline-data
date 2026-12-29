@@ -36,6 +36,18 @@
     "url": "https://lsusports.net/meetinfo"
    }
   },
+  "beach": {
+   "results": {
+    "own": false,
+    "url": "https://www.finishedresults.com/meets/16274"
+   }
+  },
+  "beach-opener": {
+   "results": {
+    "own": false,
+    "url": "https://www.finishedresults.com/meets/16145"
+   }
+  },
   "bellarmine": {
    "info": {
     "own": true,
@@ -46,6 +58,18 @@
    "info": {
     "own": true,
     "url": "https://athletics.bellarmine.edu/documents/2026/11/20/2027_Bellarmine_Open-Meet_Information.docx"
+   }
+  },
+  "bryan-clay": {
+   "results": {
+    "own": false,
+    "url": "https://www.finishedresults.com/meets/16272"
+   }
+  },
+  "ccaa-out": {
+   "results": {
+    "own": false,
+    "url": "https://www.finishedresults.com/meets/16494"
    }
   },
   "cochrane": {
@@ -121,6 +145,10 @@
    "info": {
     "own": true,
     "url": "https://go-knights.net/documents/2026/12/14/4-2027_Liz_Wuertz_Indoor_Meet_Information.pdf"
+   },
+   "results": {
+    "own": false,
+    "url": "https://wayzataresults.com/results/2772/"
    }
   },
   "d23-loper-tune-up": {
@@ -139,6 +167,30 @@
    "info": {
     "own": true,
     "url": "https://athletics.stolaf.edu/documents/2026/12/8/2027-04-10_Manitou_Classic_Meet_Info.pdf"
+   }
+  },
+  "d23-oxy-distance-carnival-and-spring-break-c": {
+   "results": {
+    "own": false,
+    "url": "https://www.finishedresults.com/meets/16170"
+   }
+  },
+  "d23-oxy-invite": {
+   "results": {
+    "own": false,
+    "url": "https://www.finishedresults.com/meets/16495"
+   }
+  },
+  "d23-redlands-invitational": {
+   "results": {
+    "own": false,
+    "url": "https://www.finishedresults.com/meets/16171"
+   }
+  },
+  "d23-rossi-relays": {
+   "results": {
+    "own": false,
+    "url": "https://www.finishedresults.com/meets/16347"
    }
   },
   "d23-sam-adams-classic": {
@@ -176,6 +228,10 @@
    "info": {
     "own": true,
     "url": "https://go-knights.net/documents/2026/12/14/3-2027_Wartburg_Select_Indoor_Meet_Information.pdf"
+   },
+   "results": {
+    "own": false,
+    "url": "https://wayzataresults.com/results/2771/"
    }
   },
   "d23-whitworth-indoor-invitational": {
@@ -208,6 +264,12 @@
     "url": "https://results.adkinstrak.com/meets/78286"
    }
   },
+  "gopher": {
+   "results": {
+    "own": false,
+    "url": "https://wayzataresults.com/results/2775/"
+   }
+  },
   "gvsu-big": {
    "watch": {
     "name": "FloTrack",
@@ -226,6 +288,12 @@
     "name": "ESPN",
     "own": false,
     "url": "https://www.espn.com/watch/schedule/_/type/upcoming/categoryId/edb3a386-604c-341a-ba4a-b7b7e44d41a7"
+   }
+  },
+  "jack-johnson": {
+   "results": {
+    "own": false,
+    "url": "https://wayzataresults.com/results/2774/"
    }
   },
   "lehane": {
@@ -313,6 +381,18 @@
     "url": "https://arkansasrazorbacks.com/documents/0d0d4856-ce98-46fd-b968-8242dd1d2138.pdf"
    }
   },
+  "sciac-out": {
+   "results": {
+    "own": false,
+    "url": "https://www.finishedresults.com/meets/16389"
+   }
+  },
+  "snowshoe": {
+   "results": {
+    "own": false,
+    "url": "https://wayzataresults.com/results/2776/"
+   }
+  },
   "steve-miller": {
    "info": {
     "own": true,
@@ -342,6 +422,12 @@
     "url": "https://blueridgetiming.live/meets/80732"
    }
   },
+  "trojan": {
+   "results": {
+    "own": false,
+    "url": "https://www.finishedresults.com/meets/16184"
+   }
+  },
   "tyson": {
    "info": {
     "own": true,
@@ -353,6 +439,12 @@
     "name": "FloTrack",
     "own": false,
     "url": "https://flosports.link/3TONxUl"
+   }
+  },
+  "ucla-usc": {
+   "results": {
+    "own": false,
+    "url": "https://www.finishedresults.com/meets/16388"
    }
   },
   "valentine": {
@@ -375,5 +467,5 @@
    }
   }
  },
- "made": "2026-12-29T02:25:21Z"
+ "made": "2026-12-29T20:01:00Z"
 }
