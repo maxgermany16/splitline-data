@@ -22,6 +22,7 @@
   "https://armorytrack.live/meets/75458": "2026-12-24T21:55:09+00:00",
   "https://athletics.bellarmine.edu/documents/2026/11/20/2027_Bellarmine_Open-Meet_Information.docx": "2026-12-24T07:14:22+00:00",
   "https://athletics.bellarmine.edu/documents/2026/11/20/2027_PNC_Bank_Bellarmine_Classic-Meet_Information.docx": "2026-12-24T07:14:22+00:00",
+  "https://athletics.bowdoin.edu/documents/2026/12/11/Lynn_Ruddy_Meet_Info_2027.pdf": "2026-12-29T02:25:21+00:00",
   "https://athletics.stolaf.edu/documents/2026/12/8/2026-01-30_St._Olaf_Invite___Multi_Meet_Info.pdf": "2026-12-24T21:55:09+00:00",
   "https://athletics.stolaf.edu/documents/2026/12/8/2027-02-19_Tostrud_Classic_Meet_Info.pdf": "2026-12-24T21:55:09+00:00",
   "https://athletics.stolaf.edu/documents/2026/12/8/2027-04-10_Manitou_Classic_Meet_Info.pdf": "2026-12-24T21:55:09+00:00",
@@ -63,7 +64,7 @@
  },
  "pages": {
   "https://12thman.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -79,7 +80,7 @@
    "unsure": []
   },
   "https://12thman.com/track-field-home-meet-information": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -95,12 +96,12 @@
    "unsure": []
   },
   "https://arkansasrazorbacks.com/sport/m-track/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://arkansasrazorbacks.com/sports/m-track/meet-info": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -146,7 +147,7 @@
    "unsure": []
   },
   "https://athletics.bellarmine.edu/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -161,13 +162,30 @@
    ],
    "unsure": []
   },
+  "https://athletics.bowdoin.edu/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-29T02:25:21+00:00",
+   "sure": [
+    {
+     "kind": "info",
+     "meet": "d23-lynn-ruddy-invite",
+     "url": "https://athletics.bowdoin.edu/documents/2026/12/11/Lynn_Ruddy_Meet_Info_2027.pdf"
+    },
+    {
+     "kind": "watch",
+     "meet": "terrier",
+     "name": "FloTrack",
+     "url": "https://www.flotrack.org/signup?redirect=/live/279379&utm_campaign=429064johnthomasterri&utm_medium=partner&utm_source=multiple&utm_content=signup&contract_id=0063m00000ogik6aai&coverage_id=16157745&sp="
+    }
+   ],
+   "unsure": []
+  },
   "https://athletics.carthage.edu/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://athletics.case.edu/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "watch",
@@ -221,17 +239,17 @@
    "unsure": []
   },
   "https://athletics.ithaca.edu/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://athletics.mountunion.edu/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://athletics.stolaf.edu/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -252,12 +270,12 @@
    "unsure": []
   },
   "https://athletics.uchicago.edu/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://athletics.uwsp.edu/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -268,12 +286,17 @@
    "unsure": []
   },
   "https://athletics.wesleyan.edu/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://battlingbishops.com/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://bearcatsports.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -289,42 +312,42 @@
    "unsure": []
   },
   "https://bigred.denison.edu/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://brandeisjudges.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://bvuathletics.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://clemsontigers.com/sports/track-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://cubuffs.com/sports/2019/1/31/home-meet-information": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://cubuffs.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://cyclones.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://esuwarriors.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -335,17 +358,17 @@
    "unsure": []
   },
   "https://fightingirish.com/sports/track/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://floridagators.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://gamecocksonline.com/sports/track/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "results",
@@ -356,7 +379,7 @@
    "unsure": []
   },
   "https://go-knights.net/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -372,12 +395,12 @@
    "unsure": []
   },
   "https://goashlandeagles.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://gobatesbobcats.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "watch",
@@ -395,52 +418,52 @@
    "unsure": []
   },
   "https://gocards.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://gocrimson.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://godiplomats.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://goheels.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://gohuskies.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://golobos.com/sports/track/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://gomountaineers.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://gophersports.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://gopsusports.com/sports/track-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://goterriers.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "watch",
@@ -458,37 +481,37 @@
    "unsure": []
   },
   "https://gotiffindragons.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://gotuftsjumbos.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://gvsulakers.com/sports/2014/10/21/Track_1021142124.aspx": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://gvsulakers.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://hawkeyesports.com/sports/track/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://hillsdalechargers.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://hokiesports.com/sports/track-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -529,27 +552,27 @@
    "unsure": []
   },
   "https://huskers.com/home-meet-information": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://huskers.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://iuhoosiers.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://jcusports.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://libertyflames.com/sports/2023/6/8/track-field-2022-23-home-meet-information": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -575,7 +598,7 @@
    "unsure": []
   },
   "https://libertyflames.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "results",
@@ -601,7 +624,7 @@
    "unsure": []
   },
   "https://lopers.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -637,7 +660,7 @@
    "unsure": []
   },
   "https://lsusports.net/sports/tf/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -670,6 +693,16 @@
      "url": "https://lsusports.net/meetinfo"
     },
     {
+     "kind": "info",
+     "meet": "razorback",
+     "url": "https://arkansasrazorbacks.com/sports/m-track/meet-info"
+    },
+    {
+     "kind": "info",
+     "meet": "scott",
+     "url": "https://texastech.com/documents/2026/12/1/Stan_Scott_Meet_Info_Jan_22_2027.pdf"
+    },
+    {
      "kind": "results",
      "meet": "lsu-bengal",
      "url": "https://results.adkinstrak.com/meets/81248"
@@ -683,7 +716,7 @@
    "unsure": []
   },
   "https://lynchburgsports.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -694,12 +727,12 @@
    "unsure": []
   },
   "https://mgoblue.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://mitathletics.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -727,17 +760,17 @@
    "unsure": []
   },
   "https://msumavericks.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://mutigers.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://nauathletics.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -763,72 +796,72 @@
    "unsure": []
   },
   "https://nevadawolfpack.com/sports/womens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://northcentralcardinals.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://otterbeincardinals.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://pennathletics.com/sports/2024/11/28/home-meet-information.aspx": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://pennathletics.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://pittstategorillas.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://purduesports.com/sports/track-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://samfordsports.com/sports/2016/12/2/home-meet-information.aspx": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://samfordsports.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://soonersports.com/sports/2017/1/11/209332550": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://soonersports.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://sports.wabash.edu/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://svsucardinals.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://tcnjathletics.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "results",
@@ -839,37 +872,37 @@
    "unsure": []
   },
   "https://texastech.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://ucmathletics.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://uwlathletics.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://uwoshkoshtitans.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://uwwsports.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://vucommodores.com/sports/wtrack/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://whitworthpirates.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -890,33 +923,33 @@
    "unsure": []
   },
   "https://wscwildcats.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://wusports.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://www.cnusports.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://www.iwusports.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   },
   "https://www.jdlfasttrack.com": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "problem": "robots.txt says no",
    "sure": [],
    "unsure": []
   },
   "https://www.kstatesports.com/sports/track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [
     {
      "kind": "info",
@@ -932,7 +965,7 @@
    "unsure": []
   },
   "https://ysusports.com/sports/mens-track-and-field/schedule": {
-   "at": "2026-12-28T01:07:57+00:00",
+   "at": "2026-12-29T02:25:21+00:00",
    "sure": [],
    "unsure": []
   }
