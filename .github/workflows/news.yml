@@ -1,0 +1,39 @@
+name: Daily check for new runners and meets
+on:
+  schedule:
+    - cron: '41 12 * * *'   # early morning in the US
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: update   # shared with the hourly job, since both save to data
+  cancel-in-progress: false
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python test_news.py
+      - run: python collect_news.py
+      - name: Send the list
+        # Before saving, so a list that failed to send is found again tomorrow.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f data/news.md ]; then gh issue create --title "New runners or meets to check, $(date -u +'%B %-d')" --body-file data/news.md --assignee "$GITHUB_REPOSITORY_OWNER"; fi
+      - name: Save what was seen
+        run: |
+          rm -f data/news.md; git add data
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="results bot" -c user.email="bot@users.noreply.github.com" commit -qm "News pages checked"
+          git pull -q --rebase && git push -q
