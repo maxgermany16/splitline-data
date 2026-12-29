@@ -52,12 +52,17 @@ jobs:
           git pull -q --rebase && git push -q
           echo "changed=yes" >> "$GITHUB_OUTPUT"
       - run: python build_site.py
+      - name: Compare with what phones get now
+        # Not with the last save, so a publish that failed is tried again next hour.
+        id: live
+        run: |
+          if curl -sf -m 20 "https://maxgermany16.github.io/splitline-data/latest.json?run=$GITHUB_RUN_ID" | cmp -s - site/latest.json; then echo "same=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/configure-pages@v5
-        if: steps.save.outputs.changed == 'yes' || github.event_name != 'schedule'
+        if: steps.live.outputs.same != 'yes'
       - uses: actions/upload-pages-artifact@v3
-        if: steps.save.outputs.changed == 'yes' || github.event_name != 'schedule'
+        if: steps.live.outputs.same != 'yes'
         with:
           path: site
       - uses: actions/deploy-pages@v4
         id: deploy
-        if: steps.save.outputs.changed == 'yes' || github.event_name != 'schedule'
+        if: steps.live.outputs.same != 'yes'
