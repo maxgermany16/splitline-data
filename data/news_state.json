@@ -226,6 +226,7 @@
    "seen": {}
   },
   "https://runsra.org/media/": {
+   "failing": "2026-12-29",
    "names": [],
    "seen": {
     "https://runsra.org/2025-california-international-marathon-final-runner-instructions/": "2026-12-29",
@@ -247,11 +248,21 @@
   },
   "https://wayzataresults.com/results/indoor-track/": {
    "names": [],
-   "seen": {}
+   "seen": {
+    "https://wayzataresults.com/results/2764/": "2026-12-29",
+    "https://wayzataresults.com/results/2765/": "2026-12-29",
+    "https://wayzataresults.com/results/2766/": "2026-12-29",
+    "https://wayzataresults.com/results/2768/": "2026-12-29",
+    "https://wayzataresults.com/results/2769/": "2026-12-29",
+    "https://wayzataresults.com/results/2773/": "2026-12-29",
+    "https://wayzataresults.com/results/2777/": "2026-12-29"
+   }
   },
   "https://wayzataresults.com/results/outdoor-track/": {
    "names": [],
-   "seen": {}
+   "seen": {
+    "https://wayzataresults.com/results/2817/": "2026-12-29"
+   }
   },
   "https://www.802timing.com/": {
    "names": [],
@@ -384,6 +395,7 @@
     "Emmanuel Wanyonyi",
     "Ja'Kobe Tharp",
     "Josh Kerr",
+    "Klaudia Kazimierska",
     "Masai Russell"
    ],
    "seen": {
@@ -397,7 +409,8 @@
     "https://www.diamondleague.com/moment-of-the-year-2026-vote-now/": "2026-12-29",
     "https://www.diamondleague.com/people-dream-of-this-jakobe-tharps-first-global-title/": "2026-12-29",
     "https://www.diamondleague.com/photo-of-the-year-2026-vote-now/": "2026-12-29",
-    "https://www.diamondleague.com/six-for-2026-rising-stars/": "2026-12-29"
+    "https://www.diamondleague.com/six-for-2026-rising-stars/": "2026-12-29",
+    "https://www.diamondleague.com/six-for-2026-shock-wins/": "2026-12-29"
    }
   },
   "https://www.dubaimarathon.org/news/": {
@@ -441,7 +454,30 @@
   },
   "https://www.finishedresults.com/schedule": {
    "names": [],
-   "seen": {}
+   "seen": {
+    "https://www.finishedresults.com/meets/16055": "2026-12-29",
+    "https://www.finishedresults.com/meets/16058": "2026-12-29",
+    "https://www.finishedresults.com/meets/16120": "2026-12-29",
+    "https://www.finishedresults.com/meets/16128": "2026-12-29",
+    "https://www.finishedresults.com/meets/16165": "2026-12-29",
+    "https://www.finishedresults.com/meets/16237": "2026-12-29",
+    "https://www.finishedresults.com/meets/16252": "2026-12-29",
+    "https://www.finishedresults.com/meets/16253": "2026-12-29",
+    "https://www.finishedresults.com/meets/16289": "2026-12-29",
+    "https://www.finishedresults.com/meets/16300": "2026-12-29",
+    "https://www.finishedresults.com/meets/16377": "2026-12-29",
+    "https://www.finishedresults.com/meets/16382": "2026-12-29",
+    "https://www.finishedresults.com/meets/16386": "2026-12-29",
+    "https://www.finishedresults.com/meets/16491": "2026-12-29",
+    "https://www.finishedresults.com/meets/16508": "2026-12-29",
+    "https://www.finishedresults.com/meets/16521": "2026-12-29",
+    "https://www.finishedresults.com/meets/16610": "2026-12-29",
+    "https://www.finishedresults.com/meets/16614": "2026-12-29",
+    "https://www.finishedresults.com/meets/16664": "2026-12-29",
+    "https://www.finishedresults.com/meets/16676": "2026-12-29",
+    "https://www.finishedresults.com/meets/16719": "2026-12-29",
+    "https://www.finishedresults.com/meets/16743": "2026-12-29"
+   }
   },
   "https://www.flashresults.com/results.htm": {
    "names": [],
@@ -838,7 +874,8 @@
     "https://www.armorytrack.org/gprofile.php?mgroup_id=45586&do=news&news_id=676348": "2026-12-29",
     "https://www.armorytrack.org/gprofile.php?mgroup_id=45586&do=news&news_id=676412": "2026-12-29",
     "https://www.armorytrack.org/gprofile.php?mgroup_id=45586&do=news&news_id=676461": "2026-12-29",
-    "https://www.eventbrite.com/e/119th-millrose-games-tickets-2000199037164?aff=oddtdtcreator&keep_tld=true": "2026-12-29"
+    "https://www.eventbrite.com/e/119th-millrose-games-tickets-2000199037164?aff=oddtdtcreator&keep_tld=true": "2026-12-29",
+    "https://www.millrosegames.org/current-news#nyrr-men-wanamaker-mile-field-may-be-the-best-ever-including": "2026-12-29"
    }
   },
   "https://www.nbindoorgrandprix.com/news/": {
@@ -982,6 +1019,7 @@
     "https://www.usatf.org/news#christie-30k-race-walk-title-earns-him-usatf-athlete-of-the-": "2026-12-29",
     "https://www.usatf.org/news#dramatic-finale-caps-off-junior-olympic-cross-country-champi": "2026-12-29",
     "https://www.usatf.org/news#hansen-ncaa-xc-finish-earns-him-usatf-athlete-of-the-week-ho": "2026-12-29",
+    "https://www.usatf.org/news#help-develop-our-nation-best-and-grow-the-sport-become-a-mem": "2026-12-29",
     "https://www.usatf.org/news#masters-champions-enjoy-fast-times-and-great-competition-in-": "2026-12-29",
     "https://www.usatf.org/news#mercer-dominant-50-mile-win-earns-her-usatf-athlete-of-the-w": "2026-12-29",
     "https://www.usatf.org/news#our-sport-our-team-our-journey-join-our-team-become-a-usatf-": "2026-12-29",
