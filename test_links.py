@@ -1,6 +1,6 @@
 """Run with: python test_links.py"""
 from datetime import datetime, timedelta, timezone
-from collect_links import combine, dates, due, kind, not_old, read, words
+from collect_links import TIMERS, combine, dates, due, kind, not_old, read, words
 import json
 M = lambda id, name, start, end=None, site='https://host.edu/sports/track': dict(id=id, name=name, start=start, end=end or start, site=site, results=None, watch=None)
 meets = [M('open', 'Liberty Open', '2027-01-22', '2027-01-23'), M('ci', 'Colorado Invitational', '2027-02-05', site='https://cu.edu/sports/track'), M('cl', 'Colorado Invitational Last Chance', '2027-02-05', site='https://cu.edu/sports/track'), M('st', "St. Mary's Classic", '2027-02-12')]
@@ -38,6 +38,28 @@ starts = {'open': '2027-01-22'}; assert not_old([old, hit('open', 'results', R)]
 # How often
 now = datetime(2027, 1, 21, 12, tzinfo=timezone.utc); ago = lambda h: (now - timedelta(hours=h)).isoformat()
 assert due(meets[:1], ago(3), now) and not due(meets[:1], ago(2), now) and not due(meets[1:2], ago(20), now) and due(meets[1:2], ago(24), now) and due(meets, None, now)
+
+# Timers' own lists: this year, this place, and one meet per row, or a person decides
+B = dict(M('jt', 'John Thomas Terrier Classic', '2027-01-29', '2027-01-30'), city='Boston, Massachusetts', venue='BU Track & Tennis Center'); G = dict(M('go', 'Gopher Classic', '2027-02-06'), city='Minneapolis, Minnesota', venue='University of Minnesota'); W = dict(M('wi', 'Winter Invitational', '2027-02-06'), city='Ames, Iowa', venue='Lied Center')
+L = 'https://lancer.trackscoreboard.com/meets/560/events'; Y = 'https://wayzataresults.com/results/2775/'; F = 'https://www.flashresults.com/2027_Meets/Indoor/x/index.htm'
+def timer(site, *rows, head=''):
+    u = next(u for u in TIMERS if site in u); return [[f['meet'] for f in x] for x in read(f'<h3>{head}</h3>'.encode() + page(rows), u, [B, G, W], TIMERS[u])[:2]]
+live = 'Boston University Track - Boston MA - Friday & Saturday - January 29-30'
+assert timer('lancer', ('2027 John Thomas Terrier Classic', live + ' 2027', a('LIVE Event-by-Event Results', L))) == [['jt'], []]
+assert timer('lancer', ('John Thomas Terrier Classic', live, a('Results', L))) == [['jt'], []] and timer('lancer', ('John Thomas Terrier Classic', live.replace('Friday & Saturday', 'Thursday & Friday'), a('Results', L))) == [[], []]
+assert timer('lancer', ('2026 John Thomas Terrier Classic', live, a('Results', L))) == [[], []]
+assert timer('wayzata', ('Feb 6', a('Gopher Classic', Y), 'University of Minnesota'), head='February 2027') == [['go'], []] and timer('wayzata', ('Feb 6', a('Gopher Classic', Y), 'University of Minnesota'), head='February 2026') == [[], ['go']] == timer('wayzata', ('Feb 6', a('Gopher Classic', Y), 'University of Minnesota'))
+assert timer('flash', ('Winter Invitational', 'February 6 - Lied Center - Ames, IA', a('Results', F))) == [['wi'], []] and timer('flash', ('Winter Invitational', 'February 6 - Ames, IA', a('Results', F.replace('2027', '2026')))) == [[], []]
+assert timer('flash', ('Winter Invitational', 'February 6 - Clemson, SC', a('Results', F))) == [[], ['wi']] == timer('flash', ('HS Winter Invitational', 'February 6 - Ames, IA', a('Results', F)))
+assert timer('lancer', ('2027 John Thomas Terrier Invite', live + ' 2027', a('Results', L))) == [['jt'], []] and timer('lancer', ('2027 John Thomas Terrier Invite', live.replace('Boston', 'Salem') + ' 2027', a('Results', L)))[0] == []
+assert timer('flash', ('Winter Invitational', 'February 6 - Ames, IA', a('Results', 'https://elsewhere.com/1'))) == [[], []]
+def flat(*items):
+    u = 'https://lancertiming.com/'; b = 'Update December 28, 2026 ' + ''.join(f'<p>{x}</p><table><tr><td>' + ' '.join(a('Results', l) for l in ls) + '</td></tr></table>' for x, ls in items)
+    return [[f['url'] for f in x] for x in read(f'<div>{b}</div>{"<p>Clients</p>" * 200}'.encode(), u, [B, G, W], TIMERS[u])[:2]]
+bu = '2026-27 John Thomas Terrier Classic Boston University Track - Boston MA - Friday-Saturday - January 29-30'; other = 'Cape Ann League Meet TRACK at New Balance - Boston MA - Friday - January 29'; L2, L3 = L.replace('560', '561'), L.replace('560', '562')
+assert flat((other, [L2]), (bu, [L]), (other, [L3])) == [[L], []] == flat((bu, [L]), (other, [L2])) and flat((bu, [L, L2]), (other, [L3])) == [[], [L, L2]]
+assert combine(dict(pages={'https://x.com/': dict(sure=[], unsure=[hit('open', 'results', L, row='x')], timer=True)}), meets, [['open', L]])[0] == {'open': {'results': dict(url=L, own=False)}}
+assert combine(dict(pages={'https://lancertiming.com/': dict(P(hit('open', 'results', L)), timer=True), 'https://away.edu/x': P(hit('open', 'results', 'https://b.live/1'))}), meets)[0] == {'open': {'results': dict(url=L, own=False)}}
 
 from build_site import with_links
 base = lambda **x: dict(M('open', 'Liberty Open', '2027-01-22'), **x); d = lambda *m: dict(made='2026-12-24T04:49:00.500Z', meets=list(m)); f = lambda **x: dict(made='2026-12-01T00:00:00Z', links={'open': x})

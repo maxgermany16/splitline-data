@@ -2,7 +2,8 @@
 
 Only the links are kept. A link counts when the page's own row for it has the meet's date and its name.
 Anything less certain goes in `check` for a person to look at, never to phones: a wrong link is worse than none.
-Pages are opened one at a time, once a day, or every three hours around a meet, and robots.txt is followed."""
+Pages are opened one at a time, once a day, or every three hours around a meet, and robots.txt is followed.
+Timing companies' own meet lists are read once a day too, for links only, never the results on them."""
 import json, os, re, subprocess, sys, tempfile, time, unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -25,6 +26,28 @@ WATCH = re.compile(r'\b(watch|live ?stream|stream|video|flotrack|espn\+?|b1g\+|p
 CHANNELS = [('flotrack.org', 'FloTrack'), ('flosports.link', 'FloTrack'), ('espn.com', 'ESPN'), ('bigtenplus.com', 'B1G+'), ('peacocktv.com', 'Peacock'), ('youtube.com', 'YouTube'), ('youtu.be', 'YouTube')]
 # Season stats, recaps and shops use the same words. TFRRS is an archive, not a live page.
 NEVER = ('tfrrs.org', 'facebook.com', 'instagram.com', 'x.com', 'twitter.com', 'ticketmaster.com', 'paciolan.com', 'google.com', 'apple.com', 'directathletics.com')
+
+# Timers whose own list of meets may be read, and what their links to one meet look like.
+# Left out on purpose: PT Timing, Leone and RTSPT say no to automated readers, and AthleticLIVE's terms don't allow it.
+TIMERS = {
+    'https://www.flashresults.com/results.htm': r'flashresults\.com/20\d\d_Meets/',
+    'https://lancertiming.com/': r'lancer\.trackscoreboard\.com/meets/\d',   # Boston University and The TRACK at New Balance
+    'https://wayzataresults.com/results/indoor-track/': r'wayzataresults\.com/results/\d',
+    'https://wayzataresults.com/results/outdoor-track/': r'wayzataresults\.com/results/\d',
+    'https://wayzataresults.com/results/cross-country/': r'wayzataresults\.com/results/\d',
+    'https://www.blacksquirreltiming.com/indoor-results': r'blacksquirrelresults\.com/20\d\d/|results\.blacksquirreltiming\.com/meets/\d',
+    'https://www.blacksquirreltiming.com/outdoor-results': r'blacksquirrelresults\.com/20\d\d/|results\.blacksquirreltiming\.com/meets/\d',
+    'https://www.finishedresults.com/schedule': r'finishedresults\.com/meets/\d',
+    'https://www.finishedresults.com/results': r'finishedresults\.com/meets/\d',
+    'https://www.cfpitiming.com/': r'cfpitiming\.com/20\d\d_',
+    'https://www.accuracetiming.com/': r'accuracetiming\.com/(r/\d|meets/\d)',
+    'https://www.timinginc.com/results/': r'live\.timinginc\.com/meets/\d',
+    'https://www.802timing.com/': r'802\.anet\.live/\w',
+    'https://www.mercurytiming.com/schedule-results': r'live\.mercurytiming\.com/meets/\d',
+}
+YOUNG = re.compile(r'\b(hs|high school|middle school|youth|jv|junior varsity|k-?8|masters)\b', re.I)
+DAYS = 'mon tue wed thu fri sat sun'.split()
+WEEKDAY = re.compile(r'\b(mon|tue|wed|thu|fri|sat|sun)(?:s|nes|rs|ur)?(?:day)?\b', re.I)
 
 
 def words(s):
@@ -69,20 +92,76 @@ def fits(meet, row, hosted):
     return 'maybe' if hosted and telling and all(w in row for w in telling) else None
 
 
-def read(body, base, meets):
+def this_year(meet, row, url, heading):
+    """Whether a timer's row is about this year's meet. True, False, or None when nothing says."""
+    first, last = date.fromisoformat(meet['start']), date.fromisoformat(meet['end']); season = first.year + (first.month >= 8)
+    years = {int(y) for y in re.findall(r'\b20\d\d\b', row)} | {2000 + int(y) for y in re.findall(r'\b20\d\d-(\d\d)\b(?!-)', row)}   # "2026-27"
+    if years: return first.year in years
+    days = {DAYS.index(d[:3].lower()) for d in WEEKDAY.findall(row)}
+    if days: return days <= {(first + timedelta(days=n)).weekday() for n in range((last - first).days + 1)}
+    if m := re.search(r'(?<!\d)20\d\d(?!\d)', urlsplit(url).path): return int(m[0]) == season   # timers name folders after the season
+    return first.year == heading or None if heading else None
+
+
+def splits(row):
+    """Where one date ends and a separate one follows. "Feb 5 - Feb 6" is a single date."""
+    stamps = list(WHEN.finditer(row))
+    return [a.end() for a, b in zip(stamps, stamps[1:]) if not re.fullmatch(r'[\s,–-]*(20\d\d)?[\s,–-]*(to)?\s*', row[a.end():b.start()])]
+
+
+def flat_rows(doc, base, timer):
+    """For lists where a meet's title and its link share no box: the text since the last meet's link, and that meet's links."""
+    out, text = [], []
+    def walk(e):
+        if not isinstance(e.tag, str): return
+        url = urldefrag(urljoin(base, (e.get('href') or '').strip()))[0] if e.tag == 'a' else ''
+        if url and re.search(timer, url):
+            row = re.sub(r'\s+', ' ', ' '.join(text)).strip()[-400:]; text.clear()
+            if WHEN.search(row): out.append((row[(splits(row) or [0])[-1]:].strip(' ,-'), [e]))
+            elif out: out[-1][1].append(e)   # another link for the same meet
+            return
+        if e.text: text.append(e.text)
+        for c in e:
+            walk(c)
+            if c.tail: text.append(c.tail)
+    walk(doc); return {a: (row, len({x.get('href') for x in links})) for row, links in out for a in links}
+
+
+def timed(meet, row, url, heading):
+    """How sure a timer's row is about a meet: 'yes', 'maybe' or None. Timers cover the whole country, so the place counts too."""
+    f = fits(meet, words(row), True); year = this_year(meet, row, url, heading)
+    if not f or year is False: return None
+    place = {w for w in words(f"{meet.get('city') or ''} {meet.get('venue') or ''}") if len(w) > 3 and w not in PLAIN | {'track', 'center', 'indoor', 'stadium', 'complex', 'facility', 'state', 'north', 'south'}}
+    telling = {w for w in words(meet['name']) if w not in PLAIN}; one = not splits(row)
+    here = place & set(words(row)); two = len(telling) > 1
+    # "Liz Wuertz Indoor Meet" at Wartburg on the day is our Liz Wuertz Invite
+    sure = (f == 'yes' and (here or two) or here and two) and year and one and (YOUNG.search(meet['name']) or not YOUNG.search(row))
+    return 'yes' if sure else 'maybe'
+
+
+def read(body, base, meets, timer=None):
     """Links for the given meets on one page: (sure, unsure, rows), the last being meets the page lists at all."""
     doc = html.fromstring(body, parser=html.HTMLParser(encoding='utf-8')); sure, unsure, rows = [], [], set(); cache = {}
-    for e in doc.xpath('//script|//style|//noscript'): e.drop_tree()
+    for e in doc.xpath('//script|//style|//noscript|//comment()'):
+        if e.getparent() is not None: e.drop_tree()
+    headings = {}
+    if timer:   # "February 2027" above a run of rows
+        year = None
+        for e in doc.iter():
+            t = (e.text or '').strip() if isinstance(e.tag, str) else ''
+            if m := re.fullmatch(r'(?:[A-Za-z]+\.?\s+)?(20\d\d)', t): year = int(m[1]) if e.tag != 'a' else year
+            headings[e] = year
     def text(e):
         if e not in cache: cache[e] = re.sub(r'\s+', ' ', ' '.join([*e.itertext(), *(x for x in (e.get('aria-label'), e.get('title')) if x)])).strip()
         return cache[e]
-    def match(t):
+    flat = flat_rows(doc, base, timer) if timer else {}
+    def match(t, a=None, url=None):
         got = words(t); out = []
         for m in meets:
             days = dates(t, int(m['start'][:4]))
             # One date outside the meet means the text covers more than this meet.
             if days and all(m['start'] <= d <= m['end'] for d in days):
-                f = fits(m, got, same_site(m['site'], base))
+                f = timed(m, t, url, headings.get(a)) if timer else fits(m, got, same_site(m['site'], base))
                 if f: out.append((f, m))
         yes = [m for f, m in out if f == 'yes']
         if yes:   # "Colorado Invitational" also fits a row for "Colorado Invitational Last Chance"
@@ -93,21 +172,30 @@ def read(body, base, meets):
         try: url = urldefrag(urljoin(base, (a.get('href') or '').strip()))[0]
         except ValueError: continue
         label = text(a) + ' ' + ' '.join(i.get('alt') or '' for i in a.iter('img')); k = kind(label, url)
+        if timer:
+            if not re.search(timer, url): continue
+            url, k = re.sub('^http:', 'https:', url), ('results', None)
         if not k and RESULTS.search(label) is None and not WATCH.search(label): continue
         e, hit = a, None
         for _ in range(9):
             t = text(e)
             if len(t) > 1500: break
             if WHEN.search(t):
-                hit = match(t)
+                if timer and splits(t): break   # several meets, not one row
+                hit = match(t, a, url)
                 if hit[1] or len(dates(t, 2000)) > 3: break
             e = e.getparent()
             if e is None: break
+        if not hit and a in flat:
+            t, n = flat[a]; hit = match(t, a, url)
+            if n > 1: hit = ('maybe', hit[1])
         if not hit or not hit[1]: continue
         rows.update(m['id'] for m in hit[1])
         if not k: continue
         found = [dict(meet=m['id'], kind=k[0], url=url, **({'name': k[1]} if k[1] else {})) for m in hit[1]]
-        (sure if hit[0] == 'yes' and len(found) == 1 else unsure).extend(dict(f, **({} if hit[0] == 'yes' and len(found) == 1 else {'row': text(e)[:200]})) for f in found)
+        (sure if hit[0] == 'yes' and len(found) == 1 else unsure).extend(dict(f, **({} if hit[0] == 'yes' and len(found) == 1 else {'row': (t if a in flat else text(e))[:200]})) for f in found)
+    if timer:   # a live page beats a PDF of the same meet
+        live = {f['meet'] for f in sure if not f['url'].lower().endswith('.pdf')}; sure = [f for f in sure if f['meet'] not in live or not f['url'].lower().endswith('.pdf')]
     return sure, unsure, rows
 
 
@@ -173,24 +261,28 @@ def due(meets, last, now):
     return now - datetime.fromisoformat(last) >= timedelta(hours=2.8 if near else 23)
 
 
-def combine(state, meets):
-    """One link of each kind per meet. The host's own page wins; otherwise the link most schools give."""
+def combine(state, meets, approved=()):
+    """One link of each kind per meet. The host's own page wins, then the timer's; otherwise the link most schools give."""
     by, out, check = {m['id']: m for m in meets}, {}, []
     votes = {}
     for page, p in state['pages'].items():
         for f in p.get('sure', []):
             if f['meet'] not in by: continue
             own = same_site(page, by[f['meet']]['site'])
+            rank = 2 if own else 1 if p.get('timer') else 0
             # A visiting school's guide or results file is only about its own team.
-            if own or f['kind'] != 'info' and not same_site(f['url'], page): votes.setdefault((f['meet'], f['kind']), []).append((own, f))
-        check += [dict(f, page=page) for f in p.get('unsure', []) if f['meet'] in by]
+            if rank or f['kind'] != 'info' and not same_site(f['url'], page): votes.setdefault((f['meet'], f['kind']), []).append((rank, f))
+        for f in p.get('unsure', []):
+            if f['meet'] not in by: continue
+            if [f['meet'], f['url']] in approved: votes.setdefault((f['meet'], f['kind']), []).append((1, f))
+            else: check.append(dict(f, page=page))
     for (mid, k), v in sorted(votes.items()):
-        best = [f for own, f in v if own] or [f for _, f in v]; url, n = Counter(f['url'] for f in best).most_common(1)[0]
+        top = max(rank for rank, _ in v); best = [f for rank, f in v if rank == top]; url, n = Counter(f['url'] for f in best).most_common(1)[0]
         others = {f['url'] for f in best} - {url}
         f = next(f for f in best if f['url'] == url)
         if others and k == 'results' and n <= max(sum(x['url'] == o for x in best) for o in others):
             check.append(dict(f, row='Several different links: ' + ', '.join(sorted(others))[:300])); continue
-        out.setdefault(mid, {})[k] = dict(url=url, own=any(own for own, _ in v), **({'name': f['name']} if 'name' in f else {}))
+        out.setdefault(mid, {})[k] = dict(url=url, own=top == 2, **({'name': f['name']} if 'name' in f else {}))
     return out, check
 
 
@@ -202,36 +294,39 @@ def main():
         os.replace(f + '.tmp', f)
     schedule = load('schedule.json', None) or sys.exit('data/schedule.json is missing.'); state = load('links_state.json', dict(pages={}, opened={})); now = datetime.now(timezone.utc).replace(microsecond=0); today = now.date()
     meets = [m for m in schedule['meets'] if m['category'] in ('NCAA', 'Conferences') and date.fromisoformat(m['end']) >= today - timedelta(days=3)]
+    every = [m for m in schedule['meets'] if date.fromisoformat(m['end']) >= today - timedelta(days=3)]   # timers also do pro and road races
     soon = [m for m in meets if date.fromisoformat(m['start']) <= today + timedelta(days=AHEAD)]
     hosts = pages_for(soon, meets); todo = sorted((u for u in hosts if '--all' in sys.argv or due(hosts[u], state['pages'].get(u, {}).get('at'), now)), key=lambda u: (state['pages'].get(u, {}).get('at', ''), u))[:10**6 if '--all' in sys.argv else PER_RUN]
+    lists = [u for u in TIMERS if '--all' in sys.argv or due([], state['pages'].get(u, {}).get('at'), now)]; todo += [u for u in lists if u not in todo]
     def visit(u):
         try:
             if not allowed(u): return u, None, 'robots.txt says no'
-            body, final = fetch(u); return u, (read(body, final, meets), len(body)), None
+            body, final = fetch(u); return u, (read(body, final, every, TIMERS[u]) if u in TIMERS else read(body, final, meets), len(body)), None
         except Exception as e: return u, None, str(e)[:120]
     # Different schools at the same time, but never two requests to one school at once.
     by_host = {}
     for u in todo: by_host.setdefault(urlsplit(u).hostname, []).append(u)
     def school(us):
         out = []
-        for u in us: out.append(visit(u)); time.sleep(2)
+        for n, u in enumerate(us): time.sleep((10 if u in TIMERS else 2) if n else 0); out.append(visit(u))
         return out
     trouble = []; starts = {m['id']: m['start'] for m in schedule['meets']}; early = state.setdefault('early', {})
-    for u in [u for u, mid in early.items() if mid not in {m['id'] for m in meets}]: del early[u]
+    for u in [u for u, mid in early.items() if mid not in {m['id'] for m in every}]: del early[u]
     with ThreadPoolExecutor(4) as pool:
         for u, got, why in (x for r in pool.map(school, by_host.values()) for x in r):
             p = state['pages'].setdefault(u, {}); p['at'] = now.isoformat()
             if not got: p['problem'] = why; trouble.append((u, why)); continue
             (sure, unsure, rows), _ = got; p.pop('problem', None)
-            sure, unsure = not_old(sure, starts, today.isoformat(), early), not_old(unsure, starts, today.isoformat(), early)
+            if u in TIMERS: p['timer'] = True   # already checked for the year
+            else: sure, unsure = not_old(sure, starts, today.isoformat(), early), not_old(unsure, starts, today.isoformat(), early)
             # A page that suddenly lists nothing has probably changed its layout, so keep what it said before.
             if rows or not p.get('sure'): p['sure'] = sorted({json.dumps(f, sort_keys=True): f for f in sure}.values(), key=lambda f: json.dumps(f, sort_keys=True)); p['unsure'] = list({json.dumps(f, sort_keys=True): f for f in unsure}.values())
-    known = {m['id'] for m in meets}
+    known = {m['id'] for m in every}
     for u in list(state['pages']):
         p = state['pages'][u]
         for k in ('sure', 'unsure'): p[k] = [f for f in p.get(k, []) if f['meet'] in known]
         if now - datetime.fromisoformat(p['at']) > timedelta(days=60): del state['pages'][u]
-    links, check = combine(state, meets)
+    links, check = combine(state, every, load('links_ok.json', []))   # links_ok.json: unsure ones a person has looked at
     old = load('links.json', {}); opened = state['opened']
     fix = lambda url: re.sub(r'^http:', 'https:', url)
     fresh = sorted({fix(x['url']) for v in links.values() for x in v.values()} - set(opened))
@@ -251,7 +346,7 @@ def main():
     used = {x['url'] for v in links.values() for x in v.values()}; state['opened'] = {u: t for u, t in opened.items() if u in used}
     if links != old.get('links'): save('links.json', dict(made=now.strftime('%Y-%m-%dT%H:%M:%SZ'), links=links))
     save('links_check.json', check); save('links_state.json', state)
-    report = [f'{len(todo)} of {len(hosts)} pages opened, {sum(len(v) for v in links.values())} links for {len(links)} meets, {len(check)} to check by hand, {len(trouble)} pages not read']
+    report = [f'{len(todo)} of {len(hosts) + len(TIMERS)} pages opened, {sum(len(v) for v in links.values())} links for {len(links)} meets, {len(check)} to check by hand, {len(trouble)} pages not read']
     report += [f'- could not read {u}: {w}' for u, w in trouble] + [f"- check {f['meet']} {f['kind']}: {f['url']} ({f['row'][:120]})" for f in check[:40]]
     print('\n'.join(report))
     if os.environ.get('GITHUB_STEP_SUMMARY'): open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('\n'.join(report) + '\n')
