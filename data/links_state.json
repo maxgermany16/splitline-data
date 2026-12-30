@@ -38,6 +38,7 @@
   "https://flosports.link/4cnCGaE": "2026-12-24T07:14:22+00:00",
   "https://go-knights.net/documents/2026/12/14/3-2027_Wartburg_Select_Indoor_Meet_Information.pdf": "2026-12-24T21:55:09+00:00",
   "https://go-knights.net/documents/2026/12/14/4-2027_Liz_Wuertz_Indoor_Meet_Information.pdf": "2026-12-24T21:55:09+00:00",
+  "https://letsgopioneers.com/documents/2026/11/12/February_13_Meet_2027.pdf": "2026-12-30T00:40:25+00:00",
   "https://libertyflames.com/documents/2026/10/2/7th_Annual_Brant_Tolsma_Invitational_Meet_Packet.pdf": "2026-12-24T07:14:22+00:00",
   "https://libertyflames.com/documents/2026/10/2/Liberty_Open_Meet_Packet.pdf": "2026-12-24T07:14:22+00:00",
   "https://live.jdlfasttrack.com/meets/74373": "2026-12-24T07:14:22+00:00",
@@ -193,6 +194,11 @@
      "url": "https://www.flotrack.org/signup?redirect=/live/279379&utm_campaign=429064johnthomasterri&utm_medium=partner&utm_source=multiple&utm_content=signup&contract_id=0063m00000ogik6aai&coverage_id=16157745&sp="
     }
    ],
+   "unsure": []
+  },
+  "https://athletics.carleton.edu/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-30T00:40:25+00:00",
+   "sure": [],
    "unsure": []
   },
   "https://athletics.carthage.edu/sports/mens-track-and-field/schedule": {
@@ -359,6 +365,11 @@
   },
   "https://cyclones.com/sports/track-and-field/schedule": {
    "at": "2026-12-29T02:25:21+00:00",
+   "sure": [],
+   "unsure": []
+  },
+  "https://depauwtigers.com/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-30T00:40:25+00:00",
    "sure": [],
    "unsure": []
   },
@@ -591,6 +602,17 @@
    "at": "2026-12-29T20:28:52+00:00",
    "sure": [],
    "timer": true,
+   "unsure": []
+  },
+  "https://letsgopioneers.com/sports/mens-track-and-field/schedule": {
+   "at": "2026-12-30T00:40:25+00:00",
+   "sure": [
+    {
+     "kind": "info",
+     "meet": "d23-uw-platteville-invite",
+     "url": "https://letsgopioneers.com/documents/2026/11/12/February_13_Meet_2027.pdf"
+    }
+   ],
    "unsure": []
   },
   "https://libertyflames.com/sports/2023/6/8/track-field-2022-23-home-meet-information": {
