@@ -594,7 +594,7 @@
    "unsure": []
   },
   "https://lancertiming.com/": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
@@ -941,13 +941,13 @@
    "unsure": []
   },
   "https://wayzataresults.com/results/cross-country/": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
   },
   "https://wayzataresults.com/results/indoor-track/": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [
     {
      "kind": "results",
@@ -987,7 +987,7 @@
    ]
   },
   "https://wayzataresults.com/results/outdoor-track/": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
@@ -1024,31 +1024,31 @@
    "unsure": []
   },
   "https://www.802timing.com/": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
   },
   "https://www.accuracetiming.com/": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
   },
   "https://www.blacksquirreltiming.com/indoor-results": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
   },
   "https://www.blacksquirreltiming.com/outdoor-results": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
   },
   "https://www.cfpitiming.com/": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
@@ -1059,13 +1059,13 @@
    "unsure": []
   },
   "https://www.finishedresults.com/results": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
   },
   "https://www.finishedresults.com/schedule": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [
     {
      "kind": "results",
@@ -1141,7 +1141,7 @@
    ]
   },
   "https://www.flashresults.com/results.htm": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
@@ -1174,13 +1174,13 @@
    "unsure": []
   },
   "https://www.mercurytiming.com/schedule-results": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
   },
   "https://www.timinginc.com/results/": {
-   "at": "2026-12-31T10:58:41+00:00",
+   "at": "2026-12-31T18:47:36+00:00",
    "sure": [],
    "timer": true,
    "unsure": []
