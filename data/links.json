@@ -34,6 +34,10 @@
    "info": {
     "own": true,
     "url": "https://lsusports.net/meetinfo"
+   },
+   "results": {
+    "own": true,
+    "url": "https://results.adkinstrak.com/meets/8140"
    }
   },
   "beach": {
@@ -333,18 +337,30 @@
    "info": {
     "own": true,
     "url": "https://lsusports.net/meetinfo"
+   },
+   "results": {
+    "own": true,
+    "url": "https://results.adkinstrak.com/meets/81406"
    }
   },
   "lsu-inv": {
    "info": {
     "own": true,
     "url": "https://lsusports.net/meetinfo"
+   },
+   "results": {
+    "own": true,
+    "url": "https://results.adkinstrak.com/meets/81407"
    }
   },
   "lsu-opener": {
    "info": {
     "own": true,
     "url": "https://lsusports.net/meetinfo"
+   },
+   "results": {
+    "own": true,
+    "url": "https://results.adkinstrak.com/meets/81391"
    }
   },
   "lsu-twilight": {
@@ -467,5 +483,5 @@
    }
   }
  },
- "made": "2026-12-31T10:58:41Z"
+ "made": "2027-01-01T17:27:19Z"
 }
